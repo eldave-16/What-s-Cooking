@@ -1,0 +1,247 @@
+ /* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F5F0E6;
+    color: #45483F;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    background-color: #A3B18A;
+    padding: 30px;
+    text-align: center;
+}
+
+.encabezado h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.encabezado p {
+    font-size: 15px;
+}
+
+/* BIENVENIDA */
+
+.bienvenida {
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.bienvenida h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.bienvenida p {
+    margin-bottom: 25px;
+}
+
+/* BOTÓN */
+
+button {
+    background-color: #E8B8C0;
+    color: #45483F;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #D9A3AC;
+    transform: translateY(-2px);
+}
+
+/* CATEGORÍAS */
+
+.categorias {
+    padding: 30px;
+    text-align: center;
+}
+
+.categorias h2 {
+    margin-bottom: 25px;
+}
+
+.contenedor-categorias {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.categoria {
+    background-color: white;
+    padding: 30px 15px;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.categoria:hover {
+    transform: translateY(-5px);
+}
+
+.categoria span {
+    font-size: 38px;
+}
+
+.categoria h3 {
+    margin-top: 12px;
+    font-size: 17px;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 650px) {
+
+    .contenedor-categorias {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bienvenida h2 {
+        font-size: 24px;
+    }
+
+}
+
+/* TARJETAS DE RECETAS */
+
+.recetas {
+    padding: 30px;
+    text-align: center;
+}
+
+#contenedor-recetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 25px auto;
+}
+
+#contenedor-recetas article {
+    background-color: white;
+    padding: 25px;
+    border-radius: 18px;
+    text-align: left;
+}
+
+#contenedor-recetas h3 {
+    margin-bottom: 12px;
+}
+
+#contenedor-recetas article {
+    background-color: white;
+    padding: 25px;
+    border-radius: 18px;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+#contenedor-recetas article:hover {
+    transform: translateY(-5px);
+}
+
+#contenedor-recetas h3 {
+    color: #71805D;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+#contenedor-recetas p {
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+/* VENTANA DE RECETA */
+
+.oculto {
+    display: none;
+}
+
+#ventana-receta {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    z-index: 1000;
+}
+
+.contenido-receta {
+    background-color: #F5F0E6;
+    width: 100%;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+
+    padding: 30px;
+    border-radius: 20px;
+}
+
+.contenido-receta h2 {
+    color: #71805D;
+    margin-bottom: 20px;
+}
+
+.contenido-receta h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.contenido-receta li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+#cerrar-receta {
+    display: block;
+    margin-left: auto;
+    padding: 8px 12px;
+}
+
+#ventana-receta.oculto {
+    display: none;
+}
+
+#ventana-receta:not(.oculto) {
+    display: flex;
+}
+
+/* BUSCADOR */
+
+#buscador {
+    width: 100%;
+    max-width: 500px;
+    padding: 14px 18px;
+    margin: 20px auto;
+    border: 2px solid #A3B18A;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+    display: block;
+}
+
+#buscador:focus {
+    border-color: #71805D;
+}

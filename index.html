@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>What's Cooking</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <h1>What's Cooking?</h1>
+        <p>Ingredientes hoy</p>
+        <p>¡Recetas siempre!</p>
+    </header>
+
+    <main>
+
+        <section class="bienvenida">
+            <h2>¿Qué cocinamos hoy?</h2>
+            <p>Encuentra inspiración para tu próxima receta.</p>
+
+            <button id="explorar">Explorar recetas</button>
+        </section>
+
+        <section class="categorias">
+            <h2>Explora por categorías</h2>
+
+            <div class="contenedor-categorias">
+                <article class="categoria">
+                    <span>🍳</span>
+                    <h3>Desayunos</h3>
+                </article>
+
+                <article class="categoria">
+                    <span>🍝</span>
+                    <h3>Comidas</h3>
+                </article>
+
+                <article class="categoria">
+                    <span>🍰</span>
+                    <h3>Postres</h3>
+                </article>
+
+                <article class="categoria">
+                    <span>🥤</span>
+                    <h3>Bebidas</h3>
+                </article>
+            </div>
+        </section>
+
+        <section class="recetas">
+            <h2>Nuestras recetas</h2>
+
+            <input
+                type="text"
+                id="buscador"
+                placeholder="Buscar recetas o ingredientes..."
+            >
+
+            <div id="contenedor-recetas"></div>
+
+            <div id="ventana-receta" class="oculto">
+
+                <div class="contenido-receta">
+
+                    <button id="cerrar-receta">✖</button>
+
+                    <h2 id="nombre-receta"></h2>
+
+                     <h3>Ingredientes</h3>
+                      <ul id="lista-ingredientes"></ul>
+
+                       <h3>Preparación</h3>
+                      <ol id="lista-preparacion"></ol>
+                      <h3>Un poco de su historia</h3>
+                      <p id="historia-receta"></p>
+
+                      <h3>¿Sabías que...?</h3>
+                      <p id="dato-receta"></p>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="data/recipes.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
