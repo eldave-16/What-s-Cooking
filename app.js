@@ -15,8 +15,10 @@ const buscador = document.getElementById("buscador");
 window.recetas.forEach(function(receta) {
 
     const tarjeta = document.createElement("article");
+    tarjeta.classList.add("tarjeta-receta");
 
     tarjeta.innerHTML = `
+        <img src="${receta.imagen}" alt="${receta.nombre}">
         <h3>${receta.nombre}</h3>
         <p>${receta.descripcion}</p>
         <p>Categoría: ${receta.categoria}</p>
@@ -114,8 +116,11 @@ buscador.addEventListener("input", function() {
     resultados.forEach(function(receta) {
 
         const tarjeta = document.createElement("article");
+        tarjeta.classList.add("tarjeta-receta");
 
         tarjeta.innerHTML = `
+            <img src="${receta.imagen}" alt="${receta.nombre}">
+
             <h3>${receta.nombre}</h3>
             <p>${receta.descripcion}</p>
             <p>Categoría: ${receta.categoria}</p>
