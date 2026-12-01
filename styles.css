@@ -15,7 +15,7 @@ body {
 /* ENCABEZADO */
 
 .encabezado {
-    background-color: #A3B18A;
+    background-color: #F4B8B5;
     padding: 30px;
     text-align: center;
 }
@@ -34,6 +34,7 @@ body {
 .bienvenida {
     text-align: center;
     padding: 70px 20px;
+    margin-bottom: 30px;
 }
 
 .bienvenida h2 {
@@ -85,7 +86,7 @@ button:hover {
 .categoria {
     background-color: white;
     padding: 30px 15px;
-    border-radius: 18px;
+    border-radius: 30px;
     transition: 0.3s;
 }
 
