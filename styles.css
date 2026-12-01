@@ -262,3 +262,25 @@ button:hover {
     border-radius: 12px;
     margin-bottom: 10px;
 }
+
+
+/* CATEGORÍAS INTERACTIVAS */
+
+.categoria {
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.categoria:hover {
+    background-color: #EDF1E7;
+}
+
+.categoria.seleccionada {
+    background-color: #E8B8C0;
+    border-color: #A3B18A;
+    transform: translateY(-5px);
+}
+
+.categoria.seleccionada h3 {
+    color: #45483F;
+}
