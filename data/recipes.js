@@ -9,6 +9,9 @@ const recetas = [
         descripcion: "Crujientes tortillas bañadas en salsa, acompañadas de queso y crema.",
         tiempo: 30,
         porciones: 2,
+        imagen: "assets/chilaquiles.jpg",
+        dificultad: "Fácil",
+        etiquetas: ["mexicana", "maíz", "desayuno"],
 
         historia: "Los chilaquiles forman parte de la cocina mexicana y aprovechan las tortillas de maíz mediante su combinación con salsas y otros acompañamientos.",
 
@@ -44,6 +47,9 @@ const recetas = [
         descripcion: "Huevos cocinados en una salsa de tomate, pimiento y especias.",
         tiempo: 25,
         porciones: 2,
+        imagen: "assets/shakshuka.jpg",
+        dificultad: "Media",
+        etiquetas: ["norte de africa", "huevo", "tomate"],
 
         historia: "La shakshuka es un platillo muy popular en distintas regiones del norte de África y Oriente Medio, con variantes familiares y regionales.",
 
