@@ -31,9 +31,10 @@
             <h2>Explora por categorías</h2>
 
             <div class="contenedor-categorias">
+
                 <article class="categoria" data-categoria="Desayunos">
                     <img src="./assets/chilaquiles.jpg" alt="Desayunos">
-                    <div class="nombre-categoria">
+                    <div class="nombre-categoria" data-categoria="Desayunos">
                         <span>🍳</span>
                         <h3>Desayunos</h3>
                     </div>
@@ -42,7 +43,7 @@
                 <article class="categoria" data-categoria="Comidas">
     <img src="./assets/Tacos al Pastor.jpg" alt="Comidas">
 
-    <div class="nombre-categoria">
+    <div class="nombre-categoria" data-categoria="Comidas">
         <span>🍝</span>
         <h3>Comidas</h3>
     </div>
@@ -52,27 +53,45 @@
                 <article class="categoria" data-categoria="Postres">
     <img src="./assets/strawberry cheesecake.jpg" alt="Postres">
 
-    <div class="nombre-categoria">
+    <div class="nombre-categoria" data-categoria="Cenas">
+                    <span>🍽️</span>
+                    <h3>Cenas</h3>
+                </article>
+
+                <article class="categoria" data-categoria="Bebidas">
+                    <span>🥤</span>
+                    <h3>Bebidas</h3>
+                </article>
+
+                <article class="categoria" data-categoria="Postres">
         <span>🍰</span>
         <h3>Postres</h3>
     </div>
 </article>
 
-                <article class="categoria">
-                    <span>🥤</span>
-                    <h3>Bebidas</h3>
+                <article class="categoria" data-categoria="Ensaladas">
+                    <span>🥗</span>
+                    <h3>Ensaladas</h3>
                 </article>
+
+                <article class="categoria" data-categoria="Sopas">
+                    <span>🍲</span>
+                    <h3>Sopas</h3>
+                </article>
+
+                <article class="categoria" data-categoria="Botanas">
+                    <span>🥨</span>
+                    <h3>Botanas</h3>
+                </article>
+
             </div>
+
         </section>
 
         <section class="recetas">
             <h2>Nuestras recetas</h2>
 
-            <input
-                type="text"
-                id="buscador"
-                placeholder="Buscar recetas o ingredientes..."
-            >
+            <input type="text" id="buscador" placeholder="Buscar recetas o ingredientes...">
 
             <div id="contenedor-recetas"></div>
 
@@ -84,16 +103,16 @@
 
                     <h2 id="nombre-receta"></h2>
 
-                     <h3>Ingredientes</h3>
-                      <ul id="lista-ingredientes"></ul>
+                    <h3>Ingredientes</h3>
+                    <ul id="lista-ingredientes"></ul>
 
-                       <h3>Preparación</h3>
-                      <ol id="lista-preparacion"></ol>
-                      <h3>Un poco de su historia</h3>
-                      <p id="historia-receta"></p>
+                    <h3>Preparación</h3>
+                    <ol id="lista-preparacion"></ol>
+                    <h3>Un poco de su historia</h3>
+                    <p id="historia-receta"></p>
 
-                      <h3>¿Sabías que...?</h3>
-                      <p id="dato-receta"></p>
+                    <h3>¿Sabías que...?</h3>
+                    <p id="dato-receta"></p>
 
                 </div>
 
@@ -106,4 +125,5 @@
     <script src="app.js"></script>
 
 </body>
+
 </html>
