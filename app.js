@@ -2,10 +2,17 @@ const boton = document.getElementById("explorar");
 const contenedor = document.getElementById("contenedor-recetas");
 const buscador = document.getElementById("buscador");
 const ventana = document.getElementById("ventana-receta");
+const botonHistoria = document.getElementById("boton-historia");
+const historiaContenido = document.getElementById("historia-contenido");
+const seguridad = document.getElementById("seguridad-receta");
+const textoSeguridad = document.getElementById("texto-seguridad");
+
+console.log("Botón de historia:", botonHistoria);
+console.log("Contenido de historia:", historiaContenido);
 
 let categoriaSeleccionada = "";
 
-boton.addEventListener("click", function() {
+boton.addEventListener("click", function () {
     alert("¡Bienvenido a What's Cooking!");
 });
 
@@ -19,14 +26,14 @@ function mostrarRecetas() {
 
     const texto = normalizar(buscador.value);
 
-    const resultados = window.recetas.filter(function(receta) {
+    const resultados = window.recetas.filter(function (receta) {
 
         const nombre = normalizar(receta.nombre);
         const categoria = normalizar(receta.categoria);
         const descripcion = normalizar(receta.descripcion);
 
         const ingredientes = receta.ingredientes
-            .map(function(i) {
+            .map(function (i) {
                 return normalizar(i.nombre);
             })
             .join(" ");
@@ -45,7 +52,7 @@ function mostrarRecetas() {
 
     contenedor.innerHTML = "";
 
-    resultados.forEach(function(receta) {
+    resultados.forEach(function (receta) {
 
         const tarjeta = document.createElement("article");
         tarjeta.classList.add("tarjeta-receta");
@@ -79,7 +86,7 @@ function mostrarRecetas() {
 
 function verReceta(id) {
 
-    const receta = window.recetas.find(function(r) {
+    const receta = window.recetas.find(function (r) {
         return r.id === id;
     });
 
@@ -95,10 +102,25 @@ function verReceta(id) {
     historia.textContent = receta.historia;
     dato.textContent = receta.dato;
 
+    // MOSTRAR CONSEJO DE SEGURIDAD
+
+    if (receta.seguridad) {
+        textoSeguridad.textContent = receta.seguridad;
+        seguridad.classList.remove("oculto");
+    } else {
+        seguridad.classList.add("oculto");
+    }
+
+    // CERRAR HISTORIA AL ABRIR OTRA RECETA
+    historiaContenido.classList.add("oculto");
+
+    botonHistoria.textContent =
+        "¿Te interesa conocer la historia de este platillo? Leer más";
+
     ingredientes.innerHTML = "";
     preparacion.innerHTML = "";
 
-    receta.ingredientes.forEach(function(ingrediente) {
+    receta.ingredientes.forEach(function (ingrediente) {
 
         const elemento = document.createElement("li");
         elemento.textContent = ingrediente.nombre + ": " + ingrediente.cantidad;
@@ -107,7 +129,7 @@ function verReceta(id) {
 
     });
 
-    receta.preparacion.forEach(function(paso) {
+    receta.preparacion.forEach(function (paso) {
 
         const elemento = document.createElement("li");
         elemento.textContent = paso;
@@ -119,26 +141,44 @@ function verReceta(id) {
     ventana.classList.remove("oculto");
 }
 
+// MOSTRAR Y OCULTAR HISTORIA
+
+botonHistoria.addEventListener("click", function () {
+
+    historiaContenido.classList.toggle("oculto");
+
+    if (historiaContenido.classList.contains("oculto")) {
+
+        botonHistoria.textContent =
+            "¿Te interesa conocer la historia de este platillo? Leer más";
+
+    } else {
+
+        botonHistoria.textContent = "Cerrar historia";
+
+    }
+
+});
 
 // CERRAR VENTANA
 
-document.getElementById("cerrar-receta").addEventListener("click", function() {
+document.getElementById("cerrar-receta").addEventListener("click", function () {
     ventana.classList.add("oculto");
 });
 
 
 // BUSCADOR
 
-buscador.addEventListener("input", function() {
+buscador.addEventListener("input", function () {
     mostrarRecetas();
 });
 
 
 // FILTROS DE CATEGORÍAS
 
-document.querySelectorAll(".categoria").forEach(function(elemento) {
+document.querySelectorAll(".categoria").forEach(function (elemento) {
 
-    elemento.addEventListener("click", function() {
+    elemento.addEventListener("click", function () {
 
         console.log("Hiciste clic en:", elemento.dataset.categoria);
 
@@ -150,7 +190,7 @@ document.querySelectorAll(".categoria").forEach(function(elemento) {
             categoriaSeleccionada = categoria;
         }
 
-        document.querySelectorAll(".categoria").forEach(function(c) {
+        document.querySelectorAll(".categoria").forEach(function (c) {
             console.log("Categoría detectada:", elemento.dataset.categoria);
             c.classList.remove("seleccionada");
         });
