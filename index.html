@@ -27,6 +27,7 @@
             <button id="explorar">Explorar recetas</button>
         </section>
 
+
         <section class="categorias">
             <h2>Explora por categorías</h2>
 
@@ -34,7 +35,7 @@
 
                 <article class="categoria" data-categoria="Desayunos">
                     <img src="./assets/chilaquiles.jpg" alt="Desayunos">
-                    <div class="nombre-categoria" data-categoria="Desayunos">
+                    <div class="nombre-categoria">
                         <span>🍳</span>
                         <h3>Desayunos</h3>
                     </div>
@@ -104,6 +105,7 @@
 </article>
         </section>
 
+
         <section class="recetas">
             <h2>Nuestras recetas</h2>
 
@@ -124,11 +126,27 @@
 
                     <h3>Preparación</h3>
                     <ol id="lista-preparacion"></ol>
-                    <h3>Un poco de su historia</h3>
-                    <p id="historia-receta"></p>
+                    <div id="seguridad-receta" class="oculto">
+                        <h3>🛡️ Consejo de seguridad</h3>
+                        <p id="texto-seguridad"></p>
+                    </div>
+                    <div class="seccion-historia">
 
-                    <h3>¿Sabías que...?</h3>
-                    <p id="dato-receta"></p>
+                        <button id="boton-historia" type="button">
+                            ¿Te interesa conocer la historia de este platillo? Leer más
+                        </button>
+
+                        <div id="historia-contenido" class="oculto">
+                            <h3>Un poco de su historia</h3>
+                            <p id="historia-receta"></p>
+                        </div>
+
+                    </div>
+
+                    <div class="seccion-dato">
+                        <h3>¿Sabías que...?</h3>
+                        <p id="dato-receta"></p>
+                    </div>
 
                 </div>
 
