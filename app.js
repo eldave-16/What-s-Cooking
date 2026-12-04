@@ -1,32 +1,494 @@
-const boton = document.getElementById("explorar");
-const contenedor = document.getElementById("contenedor-recetas");
-const buscador = document.getElementById("buscador");
-const ventana = document.getElementById("ventana-receta");
-const botonHistoria = document.getElementById("boton-historia");
-const historiaContenido = document.getElementById("historia-contenido");
-const seguridad = document.getElementById("seguridad-receta");
-const textoSeguridad = document.getElementById("texto-seguridad");
 
-console.log("Botón de historia:", botonHistoria);
-console.log("Contenido de historia:", historiaContenido);
+// ========================================
+// ELEMENTOS PRINCIPALES
+// ========================================
+
+// Menú lateral
+const botonAbrirMenu = document.getElementById("abrir-menu");
+const botonCerrarMenu = document.getElementById("cerrar-menu");
+const menuLateral = document.getElementById("menu-lateral");
+const fondoMenu = document.getElementById("fondo-menu");
+
+// Buscador
+const buscador = document.getElementById("buscador");
+const sugerencias = document.getElementById("sugerencias-busqueda");
+
+// Pantallas
+const pantallas = document.querySelectorAll(".pantalla");
+
+// Recetas
+const listaRecetas = recetas;
+
+console.log("What's Cooking está iniciando...");
+console.log("Recetas encontradas:", listaRecetas.length);
+
+// ========================================
+// VARIABLES GENERALES
+// ========================================
 
 let categoriaSeleccionada = "";
+let recetaActual = null;
+let pantallaAnterior = "explorar";
+let textoBusqueda = "";
 
-boton.addEventListener("click", function () {
-    alert("¡Bienvenido a What's Cooking!");
+// ========================================
+// ALMACENAMIENTO LOCAL
+// ========================================
+
+function obtenerGuardadas() {
+    return JSON.parse(localStorage.getItem("wc_guardadas")) || [];
+}
+
+function obtenerRecientes() {
+    return JSON.parse(localStorage.getItem("wc_recientes")) || [];
+}
+
+function guardarDatos(clave, datos) {
+    localStorage.setItem(clave, JSON.stringify(datos));
+}
+
+// ========================================
+// NORMALIZAR TEXTO
+// ========================================
+
+function normalizar(texto) {
+    return String(texto || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+}
+
+console.log("Primer bloque de app.js cargado correctamente.");
+
+
+// ========================================
+// NAVEGACIÓN ENTRE PANTALLAS
+// ========================================
+
+function cambiarPantalla(nombre) {
+
+    pantallas.forEach(function (pantalla) {
+        pantalla.classList.add("oculto");
+    });
+
+    const destino = document.getElementById("pantalla-" + nombre);
+
+    if (destino) {
+        destino.classList.remove("oculto");
+    }
+
+    cerrarMenu();
+}
+
+// ========================================
+// ABRIR Y CERRAR MENÚ
+// ========================================
+
+function abrirMenu() {
+
+    menuLateral.classList.add("abierto");
+    fondoMenu.classList.add("visible");
+
+    botonAbrirMenu.setAttribute("aria-expanded", "true");
+    menuLateral.setAttribute("aria-hidden", "false");
+}
+
+function cerrarMenu() {
+
+    menuLateral.classList.remove("abierto");
+    fondoMenu.classList.remove("visible");
+
+    botonAbrirMenu.setAttribute("aria-expanded", "false");
+    menuLateral.setAttribute("aria-hidden", "true");
+}
+
+// Eventos del menú
+
+botonAbrirMenu.addEventListener("click", abrirMenu);
+
+botonCerrarMenu.addEventListener("click", cerrarMenu);
+
+fondoMenu.addEventListener("click", cerrarMenu);
+
+// Navegación de las opciones
+
+document.querySelectorAll("[data-pantalla]").forEach(function (boton) {
+
+    boton.addEventListener("click", function () {
+
+        const destino = boton.dataset.pantalla;
+
+        cambiarPantalla(destino);
+
+    });
+
 });
 
-console.log("What's Cooking está funcionando");
-console.log(window.recetas);
+// Cerrar menú con Escape
+
+document.addEventListener("keydown", function (evento) {
+
+    if (evento.key === "Escape") {
+        cerrarMenu();
+    }
+
+});
+
+console.log("Navegación preparada.");
 
 
-// MOSTRAR Y FILTRAR RECETAS
+// ========================================
+// MOSTRAR TARJETAS DE RECETAS
+// ========================================
 
-function mostrarRecetas() {
+function crearTarjeta(receta) {
 
-    const texto = normalizar(buscador.value);
+    const tarjeta = document.createElement("article");
+    tarjeta.classList.add("tarjeta-receta");
 
-    const resultados = window.recetas.filter(function (receta) {
+    const imagen = document.createElement("img");
+    imagen.src = receta.imagen;
+    imagen.alt = receta.nombre;
+
+    const nombre = document.createElement("h3");
+    nombre.textContent = receta.nombre;
+
+    const descripcion = document.createElement("p");
+    descripcion.textContent = receta.descripcion;
+
+    const categoria = document.createElement("p");
+    categoria.textContent = "Categoría: " + receta.categoria;
+
+    const origen = document.createElement("p");
+    origen.textContent = "Origen: " + receta.origen;
+
+    const tiempo = document.createElement("p");
+    tiempo.textContent = "Tiempo: " + receta.tiempo;
+
+    const boton = document.createElement("button");
+    boton.textContent = "Ver receta";
+
+    boton.addEventListener("click", function () {
+        verReceta(receta.id);
+    });
+
+    tarjeta.appendChild(imagen);
+    tarjeta.appendChild(nombre);
+    tarjeta.appendChild(descripcion);
+    tarjeta.appendChild(categoria);
+    tarjeta.appendChild(origen);
+    tarjeta.appendChild(tiempo);
+    tarjeta.appendChild(boton);
+
+    return tarjeta;
+}
+
+// ========================================
+// MOSTRAR RECETAS EN UN CONTENEDOR
+// ========================================
+
+function mostrarListaRecetas(contenedor, lista) {
+
+    contenedor.innerHTML = "";
+
+    if (lista.length === 0) {
+        contenedor.textContent = "No se encontraron recetas.";
+        return;
+    }
+
+    lista.forEach(function (receta) {
+        contenedor.appendChild(crearTarjeta(receta));
+    });
+
+}
+
+// ========================================
+// FILTRAR RECETAS
+// ========================================
+
+function filtrarRecetas() {
+
+    const filtro = normalizar(textoBusqueda);
+
+    return listaRecetas.filter(function (receta) {
+
+        const nombre = normalizar(receta.nombre);
+        const categoria = normalizar(receta.categoria);
+        const descripcion = normalizar(receta.descripcion);
+
+        const ingredientes = receta.ingredientes
+            .map(function (ingrediente) {
+                return normalizar(ingrediente.nombre);
+            })
+            .join(" ");
+
+        const coincideCategoria =
+            categoriaSeleccionada === "" ||
+            categoria === normalizar(categoriaSeleccionada);
+
+        const coincideBusqueda =
+            nombre.includes(filtro) ||
+            categoria.includes(filtro) ||
+            descripcion.includes(filtro) ||
+            ingredientes.includes(filtro);
+
+        return coincideCategoria && coincideBusqueda;
+
+    });
+
+}
+
+// ========================================
+// ACTUALIZAR LISTA DE EXPLORACIÓN
+// ========================================
+
+function actualizarRecetas() {
+
+    const contenedor = document.getElementById("contenedor-recetas");
+
+    const resultados = filtrarRecetas();
+
+    mostrarListaRecetas(contenedor, resultados);
+
+}
+
+console.log("Funciones de tarjetas y filtros preparadas.");
+
+
+// ========================================
+// ABRIR RECETA INDIVIDUAL
+// ========================================
+
+function verReceta(id) {
+
+    const receta = listaRecetas.find(function (r) {
+        return r.id === id;
+    });
+
+    if (!receta) return;
+
+    recetaActual = receta;
+
+    // Información principal
+
+    document.getElementById("nombre-receta").textContent = receta.nombre;
+
+    document.getElementById("descripcion-receta").textContent =
+        receta.descripcion;
+
+    document.getElementById("origen-receta").textContent =
+        "Origen: " + receta.origen;
+
+    document.getElementById("tipo-receta").textContent =
+        "Tipo: " + receta.tipo;
+
+    document.getElementById("tiempo-receta").textContent =
+        "Tiempo: " + receta.tiempo;
+
+    // Ingredientes
+
+    const ingredientes = document.getElementById("lista-ingredientes");
+
+    ingredientes.innerHTML = "";
+
+    receta.ingredientes.forEach(function (ingrediente) {
+
+        const elemento = document.createElement("li");
+
+        elemento.textContent =
+            ingrediente.nombre + ": " + ingrediente.cantidad;
+
+        ingredientes.appendChild(elemento);
+
+    });
+
+    // Preparación
+
+    const preparacion = document.getElementById("lista-preparacion");
+
+    preparacion.innerHTML = "";
+
+    receta.preparacion.forEach(function (paso) {
+
+        const elemento = document.createElement("li");
+
+        elemento.textContent = paso;
+
+        preparacion.appendChild(elemento);
+
+    });
+
+    // Historia
+
+    document.getElementById("historia-receta").textContent =
+        receta.historia;
+
+    document.getElementById("historia-contenido").classList.add("oculto");
+
+    document.getElementById("boton-historia").textContent =
+        "¿Te interesa conocer la historia de este platillo? Leer más";
+
+    // Dato curioso
+
+    document.getElementById("dato-receta").textContent =
+        receta.dato;
+
+    // Consejo de seguridad
+
+    const seguridad = document.getElementById("seguridad-receta");
+
+    if (receta.seguridad) {
+
+        document.getElementById("texto-seguridad").textContent =
+            receta.seguridad;
+
+        seguridad.classList.remove("oculto");
+
+    } else {
+
+        seguridad.classList.add("oculto");
+
+    }
+
+    // Botón de favoritos
+
+    actualizarBotonGuardar();
+
+    // Guardar en recientes
+
+    let recientes = obtenerRecientes();
+
+    recientes = recientes.filter(function (idReciente) {
+        return idReciente !== receta.id;
+    });
+
+    recientes.unshift(receta.id);
+
+    recientes = recientes.slice(0, 20);
+
+    guardarDatos("wc_recientes", recientes);
+
+    // Cambiar de pantalla
+
+    const pantallaVisible = document.querySelector(".pantalla:not(.oculto)");
+
+    if (pantallaVisible && pantallaVisible.id !== "pantalla-receta") {
+        pantallaAnterior = pantallaVisible.id.replace("pantalla-", "");
+    }
+
+    cambiarPantalla("receta");
+}
+
+// ========================================
+// BOTÓN PARA VOLVER
+// ========================================
+
+document.getElementById("volver-recetas").addEventListener("click", function () {
+
+    cambiarPantalla(pantallaAnterior);
+
+});
+
+console.log("Pantalla de recetas preparada.");
+
+
+// ========================================
+// ACTUALIZAR BOTÓN DE FAVORITOS
+// ========================================
+
+function actualizarBotonGuardar() {
+
+    const boton = document.getElementById("guardar-receta");
+    const guardadas = obtenerGuardadas();
+
+    const estaGuardada = guardadas.includes(recetaActual.id);
+
+    if (estaGuardada) {
+        boton.textContent = "♥ Receta guardada";
+    } else {
+        boton.textContent = "♡ Guardar receta";
+    }
+
+}
+
+// ========================================
+// GUARDAR O QUITAR FAVORITOS
+// ========================================
+
+document.getElementById("guardar-receta").addEventListener("click", function () {
+
+    if (!recetaActual) return;
+
+    let guardadas = obtenerGuardadas();
+
+    if (guardadas.includes(recetaActual.id)) {
+
+        guardadas = guardadas.filter(function (id) {
+            return id !== recetaActual.id;
+        });
+
+    } else {
+
+        guardadas.push(recetaActual.id);
+
+    }
+
+    guardarDatos("wc_guardadas", guardadas);
+
+    actualizarBotonGuardar();
+
+});
+
+// ========================================
+// MOSTRAR RECETAS GUARDADAS
+// ========================================
+
+function mostrarGuardadas() {
+
+    const contenedor = document.getElementById("contenedor-guardadas");
+
+    const ids = obtenerGuardadas();
+
+    const lista = listaRecetas.filter(function (receta) {
+        return ids.includes(receta.id);
+    });
+
+    mostrarListaRecetas(contenedor, lista);
+
+}
+
+// ========================================
+// MOSTRAR RECETAS RECIENTES
+// ========================================
+
+function mostrarRecientes() {
+
+    const contenedor = document.getElementById("contenedor-recientes");
+
+    const ids = obtenerRecientes();
+
+    const lista = ids.map(function (id) {
+        return listaRecetas.find(function (receta) {
+            return receta.id === id;
+        });
+    }).filter(Boolean);
+
+    mostrarListaRecetas(contenedor, lista);
+
+}
+
+console.log("Favoritos y recetas recientes preparados.");
+
+
+// ========================================
+// BUSCADOR INTELIGENTE
+// ========================================
+
+function buscarCoincidencias(texto) {
+
+    const busqueda = normalizar(texto);
+
+    return listaRecetas.filter(function (receta) {
 
         const nombre = normalizar(receta.nombre);
         const categoria = normalizar(receta.categoria);
@@ -38,186 +500,188 @@ function mostrarRecetas() {
             })
             .join(" ");
 
-        const coincideCategoria = categoriaSeleccionada === "" ||
-            categoria === normalizar(categoriaSeleccionada);
-
-        const coincideBusqueda = nombre.includes(texto) ||
-            categoria.includes(texto) ||
-            descripcion.includes(texto) ||
-            ingredientes.includes(texto);
-
-        return coincideCategoria && coincideBusqueda;
+        return nombre.includes(busqueda) ||
+            categoria.includes(busqueda) ||
+            descripcion.includes(busqueda) ||
+            ingredientes.includes(busqueda);
 
     });
 
-    contenedor.innerHTML = "";
+}
+
+// ========================================
+// MOSTRAR SUGERENCIAS
+// ========================================
+
+function mostrarSugerencias() {
+
+    const texto = buscador.value.trim();
+
+    sugerencias.innerHTML = "";
+
+    if (texto === "") {
+        sugerencias.classList.add("oculto");
+        return;
+    }
+
+    const resultados = buscarCoincidencias(texto).slice(0, 6);
+
+    if (resultados.length === 0) {
+
+        sugerencias.textContent = "No se encontraron recetas.";
+        sugerencias.classList.remove("oculto");
+        return;
+
+    }
 
     resultados.forEach(function (receta) {
 
-        const tarjeta = document.createElement("article");
-        tarjeta.classList.add("tarjeta-receta");
+        const boton = document.createElement("button");
 
-        tarjeta.innerHTML = `
-            <img src="${receta.imagen}" alt="${receta.nombre}">
-            <h3>${receta.nombre}</h3>
-            <p>${receta.descripcion}</p>
-            <p>Categoría: ${receta.categoria}</p>
-            <p>Origen: ${receta.origen}</p>
-            <p>Tipo: ${receta.tipo}</p>
-            <p>Tiempo: ${receta.tiempo} minutos</p>
+        boton.type = "button";
+        boton.classList.add("sugerencia-item");
+        boton.textContent = receta.nombre + " · " + receta.categoria;
 
-            <button onclick="verReceta(${receta.id})">
-                Ver receta
-            </button>
-        `;
+        boton.addEventListener("click", function () {
 
-        contenedor.appendChild(tarjeta);
+            textoBusqueda = texto;
+            sugerencias.classList.add("oculto");
 
-    });
+            verReceta(receta.id);
 
-    if (resultados.length === 0) {
-        contenedor.innerHTML = "<p>No se encontraron recetas.</p>";
-    }
-
-}
-
-
-// MOSTRAR DETALLES DE UNA RECETA
-
-function verReceta(id) {
-
-    const receta = window.recetas.find(function (r) {
-        return r.id === id;
-    });
-
-    if (!receta) return;
-
-    const nombre = document.getElementById("nombre-receta");
-    const ingredientes = document.getElementById("lista-ingredientes");
-    const preparacion = document.getElementById("lista-preparacion");
-    const historia = document.getElementById("historia-receta");
-    const dato = document.getElementById("dato-receta");
-
-    nombre.textContent = receta.nombre;
-    historia.textContent = receta.historia;
-    dato.textContent = receta.dato;
-
-    // MOSTRAR CONSEJO DE SEGURIDAD
-
-    if (receta.seguridad) {
-        textoSeguridad.textContent = receta.seguridad;
-        seguridad.classList.remove("oculto");
-    } else {
-        seguridad.classList.add("oculto");
-    }
-
-    // CERRAR HISTORIA AL ABRIR OTRA RECETA
-    historiaContenido.classList.add("oculto");
-
-    botonHistoria.textContent =
-        "¿Te interesa conocer la historia de este platillo? Leer más";
-
-    ingredientes.innerHTML = "";
-    preparacion.innerHTML = "";
-
-    receta.ingredientes.forEach(function (ingrediente) {
-
-        const elemento = document.createElement("li");
-        elemento.textContent = ingrediente.nombre + ": " + ingrediente.cantidad;
-
-        ingredientes.appendChild(elemento);
-
-    });
-
-    receta.preparacion.forEach(function (paso) {
-
-        const elemento = document.createElement("li");
-        elemento.textContent = paso;
-
-        preparacion.appendChild(elemento);
-
-    });
-
-    ventana.classList.remove("oculto");
-}
-
-// MOSTRAR Y OCULTAR HISTORIA
-
-botonHistoria.addEventListener("click", function () {
-
-    historiaContenido.classList.toggle("oculto");
-
-    if (historiaContenido.classList.contains("oculto")) {
-
-        botonHistoria.textContent =
-            "¿Te interesa conocer la historia de este platillo? Leer más";
-
-    } else {
-
-        botonHistoria.textContent = "Cerrar historia";
-
-    }
-
-});
-
-// CERRAR VENTANA
-
-document.getElementById("cerrar-receta").addEventListener("click", function () {
-    ventana.classList.add("oculto");
-});
-
-
-// BUSCADOR
-
-buscador.addEventListener("input", function () {
-    mostrarRecetas();
-});
-
-
-// FILTROS DE CATEGORÍAS
-
-document.querySelectorAll(".categoria").forEach(function (elemento) {
-
-    elemento.addEventListener("click", function () {
-
-        console.log("Hiciste clic en:", elemento.dataset.categoria);
-
-        const categoria = elemento.dataset.categoria;
-
-        if (categoriaSeleccionada === categoria) {
-            categoriaSeleccionada = "";
-        } else {
-            categoriaSeleccionada = categoria;
-        }
-
-        document.querySelectorAll(".categoria").forEach(function (c) {
-            console.log("Categoría detectada:", elemento.dataset.categoria);
-            c.classList.remove("seleccionada");
         });
 
-        if (categoriaSeleccionada !== "") {
-            elemento.classList.add("seleccionada");
-            console.log("Clases actuales:", elemento.className);
-            console.log(elemento.className);
-        }
+        sugerencias.appendChild(boton);
 
-        mostrarRecetas();
+    });
+
+    const verTodos = document.createElement("button");
+
+    verTodos.type = "button";
+    verTodos.classList.add("sugerencia-item");
+    verTodos.textContent = "Ver todos los resultados";
+
+    verTodos.addEventListener("click", function () {
+
+        textoBusqueda = texto;
+        categoriaSeleccionada = "";
+        sugerencias.classList.add("oculto");
+
+        cambiarPantalla("explorar");
+        actualizarRecetas();
+
+    });
+
+    sugerencias.appendChild(verTodos);
+
+    sugerencias.classList.remove("oculto");
+
+}
+
+// ========================================
+// EVENTOS DEL BUSCADOR
+// ========================================
+
+buscador.addEventListener("input", mostrarSugerencias);
+
+buscador.addEventListener("keydown", function (evento) {
+
+    if (evento.key === "Enter" && buscador.value.trim() !== "") {
+
+        textoBusqueda = buscador.value.trim();
+        categoriaSeleccionada = "";
+
+        sugerencias.classList.add("oculto");
+
+        cambiarPantalla("explorar");
+        actualizarRecetas();
+
+    }
+
+});
+
+// ========================================
+// FILTRAR DESDE EXPLORAR
+// ========================================
+
+document.getElementById("filtro-categoria").addEventListener("change", function () {
+
+    categoriaSeleccionada = this.value;
+
+    actualizarRecetas();
+
+});
+
+// ========================================
+// BOTÓN EXPLORAR
+// ========================================
+
+document.getElementById("explorar").addEventListener("click", function () {
+
+    textoBusqueda = "";
+    categoriaSeleccionada = "";
+    buscador.value = "";
+    document.getElementById("filtro-categoria").value = "";
+
+    sugerencias.classList.add("oculto");
+
+    cambiarPantalla("explorar");
+    actualizarRecetas();
+
+});
+
+// ========================================
+// CATEGORÍAS DE INICIO
+// ========================================
+
+document.querySelectorAll(".categoria").forEach(function (boton) {
+
+    boton.addEventListener("click", function () {
+
+        categoriaSeleccionada = boton.dataset.categoria;
+        textoBusqueda = "";
+
+        document.getElementById("filtro-categoria").value =
+            categoriaSeleccionada;
+
+        cambiarPantalla("explorar");
+        actualizarRecetas();
 
     });
 
 });
 
-
-// NORMALIZAR TEXTO
-
-function normalizar(texto) {
-    return texto
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "");
-}
+console.log("Buscador y filtros preparados.");
 
 
-// CARGAR RECETAS AL INICIAR
+// ========================================
+// CONECTAR OPCIONES DEL MENÚ
+// ========================================
 
-mostrarRecetas();
+document.querySelectorAll("[data-pantalla]").forEach(function (boton) {
+
+    boton.addEventListener("click", function () {
+
+        const destino = boton.dataset.pantalla;
+
+        if (destino === "guardadas") {
+            mostrarGuardadas();
+        }
+
+        if (destino === "recientes") {
+            mostrarRecientes();
+        }
+
+    });
+
+});
+
+// ========================================
+// ACTUALIZAR COLECCIONES AL INICIAR
+// ========================================
+
+mostrarGuardadas();
+mostrarRecientes();
+
+console.log("What's Cooking: funciones principales conectadas.");
+console.log("Total de recetas disponibles:", listaRecetas.length);
