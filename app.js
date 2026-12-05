@@ -162,8 +162,38 @@ function crearTarjeta(receta) {
     const origen = document.createElement("p");
     origen.textContent = "Origen: " + receta.origen;
 
+    // Etiquetas de la receta
+
+    const etiquetas = document.createElement("div");
+    etiquetas.classList.add("etiquetas-receta");
+
+    (receta.etiquetas || []).forEach(function (etiqueta) {
+
+        const elemento = document.createElement("span");
+        elemento.textContent = etiqueta;
+        etiquetas.appendChild(elemento);
+
+    });
+
+    // Ingredientes principales
+
+    const ingredientesPrincipales = document.createElement("div");
+    ingredientesPrincipales.classList.add("ingredientes-principales");
+
+    (receta.etiquetasIngredientes || []).forEach(function (ingrediente) {
+
+        const elemento = document.createElement("span");
+        elemento.textContent = ingrediente;
+        ingredientesPrincipales.appendChild(elemento);
+
+    });
+
     const tiempo = document.createElement("p");
     tiempo.textContent = "Tiempo: " + receta.tiempo;
+
+    const calorias = document.createElement("p");
+    calorias.textContent =
+        "Calorías: " + receta.calorias + " kcal por porción";
 
     const boton = document.createElement("button");
     boton.textContent = "Ver receta";
@@ -178,6 +208,13 @@ function crearTarjeta(receta) {
     tarjeta.appendChild(categoria);
     tarjeta.appendChild(origen);
     tarjeta.appendChild(tiempo);
+    tarjeta.appendChild(calorias);
+
+    // Etiquetas antes del botón
+    tarjeta.appendChild(etiquetas);
+    tarjeta.appendChild(ingredientesPrincipales);
+
+    // Botón al final
     tarjeta.appendChild(boton);
 
     return tarjeta;
@@ -241,8 +278,8 @@ function filtrarRecetas() {
 // ========================================
 // ACTUALIZAR LISTA DE EXPLORACIÓN
 // ========================================
-
-function actualizarRecetas() {
+function actualizarRecetas
+    () {
 
     const contenedor = document.getElementById("contenedor-recetas");
 
@@ -285,6 +322,11 @@ function verReceta(id) {
     document.getElementById("tiempo-receta").textContent =
         "Tiempo: " + receta.tiempo;
 
+    // Calorías aproximadas por porción
+
+    document.getElementById("calorias-receta").textContent =
+        "Calorías aproximadas: " + receta.calorias + " kcal por porción";
+
     // Ingredientes
 
     const ingredientes = document.getElementById("lista-ingredientes");
@@ -302,6 +344,26 @@ function verReceta(id) {
 
     });
 
+    // Etiquetas de ingredientes
+
+    const etiquetasIngredientes = document.getElementById("etiquetas-ingredientes");
+
+    etiquetasIngredientes.innerHTML = "";
+
+    if (receta.etiquetasIngredientes) {
+
+        receta.etiquetasIngredientes.forEach(function (etiqueta) {
+
+            const elemento = document.createElement("span");
+
+            elemento.textContent = etiqueta;
+
+            etiquetasIngredientes.appendChild(elemento);
+
+        });
+
+    }
+
     // Preparación
 
     const preparacion = document.getElementById("lista-preparacion");
@@ -315,6 +377,22 @@ function verReceta(id) {
         elemento.textContent = paso;
 
         preparacion.appendChild(elemento);
+
+    });
+
+    // Etiquetas de clasificación de la receta
+
+    const etiquetasReceta = document.getElementById("etiquetas-receta");
+
+    etiquetasReceta.innerHTML = "";
+
+    (receta.etiquetas || []).forEach(function (etiqueta) {
+
+        const elemento = document.createElement("span");
+
+        elemento.textContent = etiqueta;
+
+        etiquetasReceta.appendChild(elemento);
 
     });
 
@@ -685,3 +763,27 @@ mostrarRecientes();
 
 console.log("What's Cooking: funciones principales conectadas.");
 console.log("Total de recetas disponibles:", listaRecetas.length);
+
+// ========================================
+// MOSTRAR Y OCULTAR HISTORIA DE RECETAS
+// ========================================
+
+const botonHistoria = document.getElementById("boton-historia");
+const historiaContenido = document.getElementById("historia-contenido");
+
+botonHistoria.addEventListener("click", function () {
+
+    historiaContenido.classList.toggle("oculto");
+
+    if (historiaContenido.classList.contains("oculto")) {
+
+        botonHistoria.textContent =
+            "¿Te interesa conocer la historia de este platillo? Leer más";
+
+    } else {
+
+        botonHistoria.textContent = "Ocultar historia";
+
+    }
+
+});
