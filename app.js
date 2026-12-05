@@ -188,8 +188,8 @@ function crearTarjeta(receta) {
 
     });
 
-    const tiempo = document.createElement("p");
-    tiempo.textContent = "Tiempo: " + receta.tiempo;
+      const tiempo = document.createElement("p");
+    tiempo.textContent = "Tiempo: " + receta.tiempo + " minutos";
 
     const calorias = document.createElement("p");
     calorias.textContent =
@@ -199,6 +199,26 @@ function crearTarjeta(receta) {
     boton.textContent = "Ver receta";
 
     boton.addEventListener("click", function () {
+        verReceta(receta.id);
+    });
+
+    tarjeta.appendChild(imagen);
+    tarjeta.appendChild(nombre);
+    tarjeta.appendChild(descripcion);
+    tarjeta.appendChild(categoria);
+    tarjeta.appendChild(origen);
+    tarjeta.appendChild(tiempo);
+    tarjeta.appendChild(calorias);
+
+
+    const calorías = document.createElement("p");
+    calorias.textContent =
+        "Calorías: " + receta.calorias + " kcal por porción";
+
+    const botón = document.createElement("button");
+    botón.textContent = "Ver receta";
+
+    botón.addEventListener("click", function () {
         verReceta(receta.id);
     });
 
@@ -319,8 +339,8 @@ function verReceta(id) {
     document.getElementById("tipo-receta").textContent =
         "Tipo: " + receta.tipo;
 
-    document.getElementById("tiempo-receta").textContent =
-        "Tiempo: " + receta.tiempo;
+   document.getElementById("tiempo-receta").textContent =
+    "Tiempo: " + receta.tiempo + " minutos";
 
     // Calorías aproximadas por porción
 
