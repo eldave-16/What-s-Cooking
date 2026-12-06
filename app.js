@@ -22,6 +22,15 @@ const listaRecetas = recetas;
 console.log("What's Cooking está iniciando...");
 console.log("Recetas encontradas:", listaRecetas.length);
 
+// Mostrar receta del día
+mostrarRecetaDelDia();
+
+// Mostrar recetas destacadas
+mostrarRecetasDestacadas();
+
+// Mostrar recetas recomendadas
+mostrarRecomendaciones();
+
 // ========================================
 // VARIABLES GENERALES
 // ========================================
@@ -84,7 +93,23 @@ function cambiarPantalla(nombre) {
 // ABRIR Y CERRAR MENÚ
 // ========================================
 
+
 function abrirMenu() {
+
+    // En computadora, plegar o desplegar la barra lateral
+
+    if (window.matchMedia("(min-width: 901px)").matches) {
+
+        const plegado = document.body.classList.toggle("menu-plegado");
+
+        botonAbrirMenu.setAttribute("aria-expanded", String(!plegado));
+
+        menuLateral.setAttribute("aria-hidden", String(plegado));
+
+        return;
+    }
+
+    // En celulares, abrir el menú normal
 
     menuLateral.classList.add("abierto");
     fondoMenu.classList.add("visible");
@@ -146,23 +171,37 @@ function crearTarjeta(receta) {
     const tarjeta = document.createElement("article");
     tarjeta.classList.add("tarjeta-receta");
 
+    if (receta.esRecetaDelDia) {
+        tarjeta.classList.add("tarjeta-del-dia");
+    }
+
+    // Imagen
+
     const imagen = document.createElement("img");
     imagen.src = receta.imagen;
     imagen.alt = receta.nombre;
 
+    // Nombre
+
     const nombre = document.createElement("h3");
     nombre.textContent = receta.nombre;
+
+    // Descripción
 
     const descripcion = document.createElement("p");
     descripcion.textContent = receta.descripcion;
 
+    // Categoría
+
     const categoria = document.createElement("p");
     categoria.textContent = "Categoría: " + receta.categoria;
+
+    // Origen
 
     const origen = document.createElement("p");
     origen.textContent = "Origen: " + receta.origen;
 
-    // Etiquetas de la receta
+    // Etiquetas
 
     const etiquetas = document.createElement("div");
     etiquetas.classList.add("etiquetas-receta");
@@ -188,12 +227,18 @@ function crearTarjeta(receta) {
 
     });
 
-      const tiempo = document.createElement("p");
+    // Tiempo
+
+    const tiempo = document.createElement("p");
     tiempo.textContent = "Tiempo: " + receta.tiempo + " minutos";
+
+    // Calorías
 
     const calorias = document.createElement("p");
     calorias.textContent =
         "Calorías: " + receta.calorias + " kcal por porción";
+
+    // Botón
 
     const boton = document.createElement("button");
     boton.textContent = "Ver receta";
@@ -202,40 +247,45 @@ function crearTarjeta(receta) {
         verReceta(receta.id);
     });
 
-    tarjeta.appendChild(imagen);
-    tarjeta.appendChild(nombre);
-    tarjeta.appendChild(descripcion);
-    tarjeta.appendChild(categoria);
-    tarjeta.appendChild(origen);
-    tarjeta.appendChild(tiempo);
-    tarjeta.appendChild(calorias);
+    // Organizar el contenido
 
+    if (receta.esRecetaDelDia) {
 
-    const calorías = document.createElement("p");
-    calorias.textContent =
-        "Calorías: " + receta.calorias + " kcal por porción";
+        const contenido = document.createElement("div");
+        contenido.classList.add("contenido-tarjeta-del-dia");
 
-    const botón = document.createElement("button");
-    botón.textContent = "Ver receta";
+        contenido.appendChild(nombre);
+        contenido.appendChild(descripcion);
+        contenido.appendChild(categoria);
+        contenido.appendChild(origen);
+        contenido.appendChild(tiempo);
+        contenido.appendChild(calorias);
+        contenido.appendChild(etiquetas);
+        contenido.appendChild(ingredientesPrincipales);
+        contenido.appendChild(boton);
 
-    botón.addEventListener("click", function () {
-        verReceta(receta.id);
-    });
+        tarjeta.appendChild(imagen);
+        tarjeta.appendChild(contenido);
 
-    tarjeta.appendChild(imagen);
-    tarjeta.appendChild(nombre);
-    tarjeta.appendChild(descripcion);
-    tarjeta.appendChild(categoria);
-    tarjeta.appendChild(origen);
-    tarjeta.appendChild(tiempo);
-    tarjeta.appendChild(calorias);
+    } else {
 
-    // Etiquetas antes del botón
-    tarjeta.appendChild(etiquetas);
-    tarjeta.appendChild(ingredientesPrincipales);
+        const contenido = document.createElement("div");
+        contenido.classList.add("contenido-tarjeta");
 
-    // Botón al final
-    tarjeta.appendChild(boton);
+        contenido.appendChild(nombre);
+        contenido.appendChild(descripcion);
+        contenido.appendChild(categoria);
+        contenido.appendChild(origen);
+        contenido.appendChild(tiempo);
+        contenido.appendChild(calorias);
+        contenido.appendChild(etiquetas);
+        contenido.appendChild(ingredientesPrincipales);
+        contenido.appendChild(boton);
+
+        tarjeta.appendChild(imagen);
+        tarjeta.appendChild(contenido);
+
+    }
 
     return tarjeta;
 }
@@ -256,6 +306,83 @@ function mostrarListaRecetas(contenedor, lista) {
     lista.forEach(function (receta) {
         contenedor.appendChild(crearTarjeta(receta));
     });
+
+}
+
+// ========================================
+// MOSTRAR RECETAS DESTACADAS
+// ========================================
+
+function mostrarRecetasDestacadas() {
+
+    const contenedor = document.getElementById("contenedor-destacadas");
+
+    if (!contenedor || listaRecetas.length === 0) {
+        return;
+    }
+
+    const recetasDestacadas = listaRecetas.slice(0, 3);
+
+    mostrarListaRecetas(contenedor, recetasDestacadas);
+
+}
+
+// ========================================
+// MOSTRAR RECOMENDACIONES
+// ========================================
+
+function mostrarRecomendaciones() {
+
+    const contenedor = document.getElementById("contenedor-recomendaciones");
+
+    if (!contenedor || listaRecetas.length <= 3) {
+        return;
+    }
+
+    const recetasRecomendadas = listaRecetas.slice(3, 6);
+
+    mostrarListaRecetas(contenedor, recetasRecomendadas);
+
+}
+
+// ========================================
+// MOSTRAR RECETA DEL DÍA
+// ========================================
+
+function mostrarRecetaDelDia() {
+
+    const contenedor = document.getElementById("contenedor-receta-dia");
+
+    if (!contenedor || listaRecetas.length === 0) {
+        return;
+    }
+
+    // Obtener la fecha actual
+
+    const fecha = new Date();
+
+    const claveFecha =
+        fecha.getFullYear() + "-" +
+        (fecha.getMonth() + 1) + "-" +
+        fecha.getDate();
+
+    // Seleccionar una receta según el día
+
+    let suma = 0;
+
+    for (let i = 0; i < claveFecha.length; i++) {
+        suma += claveFecha.charCodeAt(i);
+    }
+
+    const indice = suma % listaRecetas.length;
+
+    const recetaDelDia = listaRecetas[indice];
+
+    recetaDelDia.esRecetaDelDia = true;
+
+    // Mostrar la receta
+
+    mostrarListaRecetas(contenedor, [recetaDelDia]);
 
 }
 
@@ -339,8 +466,8 @@ function verReceta(id) {
     document.getElementById("tipo-receta").textContent =
         "Tipo: " + receta.tipo;
 
-   document.getElementById("tiempo-receta").textContent =
-    "Tiempo: " + receta.tiempo + " minutos";
+    document.getElementById("tiempo-receta").textContent =
+        "Tiempo: " + receta.tiempo + " minutos";
 
     // Calorías aproximadas por porción
 

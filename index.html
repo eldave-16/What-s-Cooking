@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -5,21 +6,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#F4B8B5">
-    <meta name="description" content="Descubre recetas, ingredientes e historias culinarias de todo el mundo.">
+    <meta name="theme-color" content="#71805D">
+    <meta name="description" content="Descubre recetas deliciosas de diferentes partes del mundo con What's Cooking.">
 
     <title>What's Cooking?</title>
 
     <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
 </head>
 
 <body>
 
-    <!-- ENCABEZADO PRINCIPAL -->
-
+    <!-- ENCABEZADO -->
     <header class="encabezado">
 
-        <button id="abrir-menu" type="button" aria-label="Abrir menú" aria-expanded="false">
+        <button
+            id="abrir-menu"
+            class="boton-menu"
+            aria-label="Abrir menú"
+            aria-expanded="false">
             ☰
         </button>
 
@@ -32,38 +37,30 @@
 
 
     <!-- FONDO DEL MENÚ -->
-
     <div id="fondo-menu"></div>
 
+
+    <!-- MENÚ LATERAL -->
     <aside id="menu-lateral" class="menu-lateral">
 
-        <div class="menu-encabezado">
-            <h2>What's Cooking? 🍃</h2>
-
-            <button id="cerrar-menu" type="button" aria-label="Cerrar menú">✕</button>
-        </div>
+        <button
+            id="cerrar-menu"
+            class="cerrar-menu"
+            aria-label="Cerrar menú">
+            ×
+        </button>
 
         <nav class="navegacion">
 
-            <button type="button" data-pantalla="inicio">
-                🏠 Inicio
-            </button>
+            <button data-pantalla="inicio">Inicio</button>
 
-            <button type="button" data-pantalla="explorar">
-                🔎 Explorar recetas
-            </button>
+            <button data-pantalla="explorar">Explorar recetas</button>
 
-            <button type="button" data-pantalla="guardadas">
-                ❤️ Guardadas
-            </button>
+            <button data-pantalla="guardadas">Guardadas</button>
 
-            <button type="button" data-pantalla="recientes">
-                🕘 Recientes
-            </button>
+            <button data-pantalla="recientes">Recientes</button>
 
-            <button type="button" data-pantalla="acerca">
-                ℹ️ Acerca de
-            </button>
+            <button data-pantalla="acerca">Acerca de</button>
 
         </nav>
 
@@ -71,173 +68,270 @@
 
 
     <!-- CONTENIDO PRINCIPAL -->
-
     <main>
 
 
-        <!-- PANTALLA DE INICIO -->
+        <!-- ================================= -->
+        <!-- INICIO -->
+        <!-- ================================= -->
 
         <section id="pantalla-inicio" class="pantalla">
 
-            <!-- BUSCADOR -->
-
-            <div class="zona-buscador">
-
-                <input type="text" id="buscador" placeholder="Busca recetas, ingredientes..." autocomplete="off"
-                    aria-label="Buscar recetas">
-
-                <div id="sugerencias-busqueda" class="sugerencias oculto">
-                </div>
-
-            </div>
-
 
             <!-- BIENVENIDA -->
-
             <section class="bienvenida">
 
-                <h2>¿Qué cocinamos hoy?</h2>
+                <div class="bienvenida-texto">
 
-                <p>
-                    Encuentra inspiración para tu próxima receta.
-                </p>
+                    <p class="texto-superior">
+                        BIENVENIDO A TU ESPACIO CULINARIO
+                    </p>
 
-                <button id="explorar" type="button">
-                    Explorar recetas
-                </button>
+                    <h2>
+                        Descubre el placer de cocinar
+                    </h2>
+
+                    <p>
+                        Explora nuevos sabores, conoce culturas
+                        y encuentra inspiración para tu próxima receta.
+                    </p>
+
+                    <button id="explorar">
+                        Explorar recetas
+                    </button>
+
+                </div>
+
+                <div class="bienvenida-mascota">
+
+                    <img
+                        src="./assets/mascota-huevito-whats-cooking.webp"
+                        alt="Emblema oficial de What's Cooking">
+
+                </div>
+
+            </section>
+
+
+            <!-- BUSCADOR -->
+            <section class="zona-buscador">
+
+                <h2>¿Qué se te antoja cocinar?</h2>
+
+                <p>Encuentra tu próxima receta favorita.</p>
+
+                <div class="contenedor-buscador">
+
+                    <input
+                        type="text"
+                        id="buscador"
+                        placeholder="Busca una receta o ingrediente..."
+                        autocomplete="off">
+
+                    <div
+                        id="sugerencias-busqueda"
+                        class="sugerencias">
+                    </div>
+
+                </div>
 
             </section>
 
 
             <!-- CATEGORÍAS -->
-
             <section class="categorias">
 
-                <h2>Explora por categorías</h2>
+                <div class="encabezado-seccion">
+
+                    <div>
+                        <p class="texto-superior">EXPLORA SABORES</p>
+                        <h2>¿Qué quieres preparar?</h2>
+                    </div>
+
+                </div>
 
                 <div class="contenedor-categorias">
 
-                    <button class="categoria" data-categoria="Desayunos" type="button">
+
+                    <button class="categoria" data-categoria="Desayunos">
+
                         <img src="./assets/chilaquiles.jpg" alt="Desayunos">
-                        <div class="nombre-categoria">
-                            <span>🍳</span>
-                            <h3>Desayunos</h3>
-                        </div>
+
+                        <span>Desayunos</span>
+
                     </button>
 
-                    <button class="categoria" data-categoria="Comidas" type="button">
+
+                    <button class="categoria" data-categoria="Comidas">
+
                         <img src="./assets/Tacos al Pastor.jpg" alt="Comidas">
-                        <div class="nombre-categoria">
-                            <span>🍝</span>
-                            <h3>Comidas</h3>
-                        </div>
+
+                        <span>Comidas</span>
+
                     </button>
 
-                    <button class="categoria" data-categoria="Cenas" type="button">
+
+                    <button class="categoria" data-categoria="Cenas">
+
                         <img src="./assets/cenas.jpg.jpg" alt="Cenas">
-                        <div class="nombre-categoria">
-                            <span>🍽️</span>
-                            <h3>Cenas</h3>
-                        </div>
+
+                        <span>Cenas</span>
+
                     </button>
 
-                    <button class="categoria" data-categoria="Bebidas" type="button">
+
+                    <button class="categoria" data-categoria="Bebidas">
+
                         <img src="./assets/bebidas.jpg.jpeg" alt="Bebidas">
-                        <div class="nombre-categoria">
-                            <span>🥤</span>
-                            <h3>Bebidas</h3>
-                        </div>
+
+                        <span>Bebidas</span>
+
                     </button>
 
-                    <button class="categoria" data-categoria="Postres" type="button">
+
+                    <button class="categoria" data-categoria="Postres">
+
                         <img src="./assets/strawberry cheesecake.jpg" alt="Postres">
-                        <div class="nombre-categoria">
-                            <span>🍰</span>
-                            <h3>Postres</h3>
-                        </div>
+
+                        <span>Postres</span>
+
                     </button>
 
-                    <button class="categoria" data-categoria="Ensaladas" type="button">
+
+                    <button class="categoria" data-categoria="Ensaladas">
+
                         <img src="./assets/ensaladas.jpg.jpeg" alt="Ensaladas">
-                        <div class="nombre-categoria">
-                            <span>🥗</span>
-                            <h3>Ensaladas</h3>
-                        </div>
+
+                        <span>Ensaladas</span>
+
                     </button>
 
-                    <button class="categoria" data-categoria="Sopas" type="button">
+
+                    <button class="categoria" data-categoria="Sopas">
+
                         <img src="./assets/sopas.jpg" alt="Sopas">
-                        <div class="nombre-categoria">
-                            <span>🍲</span>
-                            <h3>Sopas</h3>
-                        </div>
+
+                        <span>Sopas</span>
+
                     </button>
 
-                    <button class="categoria" data-categoria="Botanas" type="button">
+
+                    <button class="categoria" data-categoria="Botanas">
+
                         <img src="./assets/botanas.jpg" alt="Botanas">
-                        <div class="nombre-categoria">
-                            <span>🥨</span>
-                            <h3>Botanas</h3>
-                        </div>
+
+                        <span>Botanas</span>
+
                     </button>
+
 
                 </div>
 
             </section>
 
+
+            <!-- RECETA DEL DÍA -->
+            <section class="seccion-receta-dia">
+
+                <div class="encabezado-seccion">
+
+                    <div>
+                        <p class="texto-superior">UNA IDEA PARA HOY</p>
+                        <h2>Receta del día</h2>
+                    </div>
+
+                </div>
+
+                <div id="contenedor-receta-dia"></div>
+
+            </section>
+
+
+            <!-- RECETAS DESTACADAS -->
+            <section class="seccion-destacadas">
+
+                <div class="encabezado-seccion">
+
+                    <div>
+                        <p class="texto-superior">PARA DESCUBRIR</p>
+                        <h2>Recetas destacadas</h2>
+                    </div>
+
+                </div>
+
+                <div id="contenedor-destacadas"></div>
+
+            </section>
+
+
+            <!-- RECOMENDACIONES -->
+            <section class="seccion-recomendaciones">
+
+                <div class="encabezado-seccion">
+
+                    <div>
+                        <p class="texto-superior">INSPÍRATE</p>
+                        <h2>También podría gustarte</h2>
+                    </div>
+
+                </div>
+
+                <div id="contenedor-recomendaciones"></div>
+
+            </section>
+
+
         </section>
 
 
-        <!-- PANTALLA DE EXPLORACIÓN -->
+
+        <!-- ================================= -->
+        <!-- EXPLORAR RECETAS -->
+        <!-- ================================= -->
 
         <section id="pantalla-explorar" class="pantalla oculto">
 
-            <button class="boton-regresar" type="button" onclick="cambiarPantalla('inicio')">
-                ← Volver al inicio
+            <button
+                class="boton-regresar"
+                onclick="cambiarPantalla('inicio')">
+                ← Volver a Inicio
             </button>
 
             <div class="encabezado-pantalla">
 
-                <h2>Explora nuestras recetas</h2>
+                <h2>Explorar recetas</h2>
 
-                <p>
-                    Encuentra algo delicioso para preparar.
-                </p>
+                <p>Encuentra algo delicioso para preparar.</p>
 
             </div>
 
-            <div class="filtros-recetas">
+            <select id="filtro-categoria">
 
-                <label for="filtro-categoria">
-                    Filtrar por categoría:
-                </label>
+                <option value="Todas">Todas las categorías</option>
+                <option value="Desayunos">Desayunos</option>
+                <option value="Comidas">Comidas</option>
+                <option value="Cenas">Cenas</option>
+                <option value="Bebidas">Bebidas</option>
+                <option value="Postres">Postres</option>
+                <option value="Ensaladas">Ensaladas</option>
+                <option value="Sopas">Sopas</option>
+                <option value="Botanas">Botanas</option>
 
-                <select id="filtro-categoria">
-
-                    <option value="">Todas las categorías</option>
-                    <option value="Desayunos">Desayunos</option>
-                    <option value="Comidas">Comidas</option>
-                    <option value="Cenas">Cenas</option>
-                    <option value="Bebidas">Bebidas</option>
-                    <option value="Postres">Postres</option>
-                    <option value="Ensaladas">Ensaladas</option>
-                    <option value="Sopas">Sopas</option>
-                    <option value="Botanas">Botanas</option>
-
-                </select>
-
-            </div>
+            </select>
 
             <div id="contenedor-recetas"></div>
 
         </section>
 
 
-        <!-- PANTALLA DE RECETA INDIVIDUAL -->
+
+        <!-- ================================= -->
+        <!-- DETALLES DE RECETA -->
+        <!-- ================================= -->
 
         <section id="pantalla-receta" class="pantalla oculto">
 
-            <button id="volver-recetas" type="button">
+            <button id="volver-recetas" class="boton-regresar">
                 ← Volver a recetas
             </button>
 
@@ -245,84 +339,92 @@
 
                 <h2 id="nombre-receta"></h2>
 
-                <div class="informacion-receta">
-                    <p id="descripcion-receta"></p>
-                    <p id="origen-receta"></p>
-                    <p id="tipo-receta"></p>
-                    <p id="tiempo-receta"></p>
-                    <p id="calorias-receta"></p>
-                </div>
+                <p id="descripcion-receta"></p>
 
-                <div class="etiquetas-receta">
-                    <h4>Características de la receta</h4>
-                    <div id="etiquetas-receta"></div>
-                </div>
+                <p id="origen-receta"></p>
 
-                <div class="etiquetas-ingredientes">
-                    <h4>Ingredientes principales</h4>
-                    <div id="etiquetas-ingredientes"></div>
-                </div>
+                <p id="tipo-receta"></p>
 
-                <button id="guardar-receta" type="button">
-                    ♡ Guardar receta
-                </button>
+                <p id="tiempo-receta"></p>
+
+                <p id="calorias-receta"></p>
+
+
+                <div class="etiquetas-receta" id="etiquetas-receta"></div>
+
+                <div class="etiquetas-ingredientes" id="etiquetas-ingredientes"></div>
+
 
                 <h3>Ingredientes</h3>
+
                 <ul id="lista-ingredientes"></ul>
 
 
-
                 <h3>Preparación</h3>
+
                 <ol id="lista-preparacion"></ol>
 
+
                 <div id="seguridad-receta" class="oculto">
-                    <h3>🛡️ Consejo de seguridad</h3>
+
+                    <h3>Importante</h3>
+
                     <p id="texto-seguridad"></p>
+
                 </div>
 
-                <div class="seccion-historia">
 
-                    <button id="boton-historia" type="button">
-                        ¿Te interesa conocer la historia de este platillo?
-                        Leer más
+                <section class="seccion-historia">
+
+                    <button id="boton-historia">
+                        ¿Te interesa conocer la historia de este platillo? Leer más
                     </button>
 
                     <div id="historia-contenido" class="oculto">
-
-                        <h3>Un poco de su historia</h3>
 
                         <p id="historia-receta"></p>
 
                     </div>
 
-                </div>
+                </section>
 
-                <div class="seccion-dato">
+
+                <section class="seccion-dato">
 
                     <h3>¿Sabías que...?</h3>
 
                     <p id="dato-receta"></p>
 
-                </div>
+                </section>
+
+
+                <button id="guardar-receta">
+                    Guardar receta
+                </button>
 
             </article>
 
         </section>
 
 
-        <!-- PANTALLA DE RECETAS GUARDADAS -->
+
+        <!-- ================================= -->
+        <!-- RECETAS GUARDADAS -->
+        <!-- ================================= -->
 
         <section id="pantalla-guardadas" class="pantalla oculto">
 
-            <button class="boton-regresar" type="button" onclick="cambiarPantalla('inicio')">
-                ← Volver al inicio
+            <button
+                class="boton-regresar"
+                onclick="cambiarPantalla('inicio')">
+                ← Volver a Inicio
             </button>
 
             <div class="encabezado-pantalla">
 
-                <h2>❤️ Mis recetas guardadas</h2>
+                <h2>Mis recetas guardadas</h2>
 
-                <p>Tu colección personal de recetas favoritas.</p>
+                <p>Tus recetas favoritas en un solo lugar.</p>
 
             </div>
 
@@ -331,19 +433,24 @@
         </section>
 
 
-        <!-- PANTALLA DE RECETAS RECIENTES -->
+
+        <!-- ================================= -->
+        <!-- RECETAS RECIENTES -->
+        <!-- ================================= -->
 
         <section id="pantalla-recientes" class="pantalla oculto">
 
-            <button class="boton-regresar" type="button" onclick="cambiarPantalla('inicio')">
-                ← Volver al inicio
+            <button
+                class="boton-regresar"
+                onclick="cambiarPantalla('inicio')">
+                ← Volver a Inicio
             </button>
 
             <div class="encabezado-pantalla">
 
-                <h2>🕘 Recetas recientes</h2>
+                <h2>Recetas recientes</h2>
 
-                <p>Vuelve a descubrir las recetas que consultaste.</p>
+                <p>Vuelve a descubrir lo que has explorado.</p>
 
             </div>
 
@@ -352,7 +459,10 @@
         </section>
 
 
-        <!-- PANTALLA ACERCA DE -->
+
+        <!-- ================================= -->
+        <!-- ACERCA DE -->
+        <!-- ================================= -->
 
         <section id="pantalla-acerca" class="pantalla oculto">
 
@@ -360,54 +470,34 @@
 
                 <h2>Acerca de What's Cooking</h2>
 
-                <p>
-                    Ingredientes hoy, ¡recetas siempre!
-                </p>
-
             </div>
 
             <div class="contenido-acerca">
 
-                <h3>¿Qué es What's Cooking?</h3>
-
                 <p>
-                    Un espacio para descubrir recetas de distintas
-                    culturas, conocer sus historias y explorar nuevos
-                    sabores.
-                </p>
-
-                <h3>Nuestra idea</h3>
-
-                <p>
-                    Compartir conocimientos culinarios y hacer que
-                    experimentar en la cocina sea una experiencia
-                    interesante y accesible.
+                    What's Cooking es un espacio para descubrir recetas,
+                    explorar sabores y conocer la gastronomía de diferentes culturas.
                 </p>
 
             </div>
 
         </section>
 
+
     </main>
 
 
     <!-- PIE DE PÁGINA -->
-
     <footer class="pie-pagina">
 
-        <h3>What's Cooking? 🍃</h3>
+        <p>Hecho con cariño para quienes disfrutan cocinar.</p>
 
-        <p>Ingredientes hoy, ¡recetas siempre!</p>
-
-        <p class="creditos">
-            Hecho con cariño para los amantes de la cocina.
-        </p>
+        <p>What's Cooking? © 2026</p>
 
     </footer>
 
 
     <!-- ARCHIVOS JAVASCRIPT -->
-
     <script src="data/recipes.js"></script>
     <script src="app.js"></script>
 
