@@ -70,10 +70,10 @@ img {
 .encabezado {
     background-color: var(--crema);
     min-height: 85px;
-    padding: 15px 35px;
+    padding: 15px 40px;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     position: sticky;
     top: 0;
     z-index: 500;
@@ -81,20 +81,55 @@ img {
     border-bottom: 1px solid var(--borde);
 }
 
+
 .marca {
-    text-align: center;
+    text-align: left;
+    margin-left: 45px;
 }
 
-.marca h1 {
-    font-size: 27px;
-    color: var(--verde-profundo);
-    line-height: 1.3;
-    letter-spacing: 0.5px;
+.marca-logotipo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    height: 78px;
+}
+
+.sombrero-logotipo {
+    width: 68px;
+    height: 65px;
+    flex-shrink: 0;
+    margin-right: -8px;
+    transform: rotate(-20deg);
+}
+
+.texto-logotipo {
+    display: block;
+    width: 390px;
+    height: 82px;
+    overflow: visible;
+}
+
+.texto-logotipo text {
+    fill: #252525;
+    font-family: "Comic Sans MS", cursive;
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.lineas-logotipo {
+    stroke: #252525;
+    stroke-width: 3.5;
 }
 
 .marca p {
-    font-size: 12px;
-    color: var(--texto-suave);
+    margin: -5px 0 0 40px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #45483F;
+    letter-spacing: 0.3px;
+    text-align: center;
+    width: 390px;
 }
 
 #abrir-menu {
@@ -160,6 +195,20 @@ img {
     transition: transform 0.3s ease, visibility 0.3s ease;
 }
 
+.menu-identidad {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 20px 5px;
+    width: 100%;
+}
+
+.sombrero-menu {
+    width: 105px;
+    height: 90px;
+    display: block;
+}
+
 .menu-lateral.abierto {
     transform: translateX(0);
     visibility: visible;
@@ -191,7 +240,7 @@ img {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-top: 35px;
+    margin-top: 0px;
 }
 
 .navegacion button {
@@ -401,9 +450,7 @@ main {
     margin: 30px auto 55px;
     padding: 45px 60px;
 
-    background: linear-gradient(120deg,
-            var(--verde-claro),
-            #F3F1E7);
+    background: #D5DBC5;
 
     border-radius: 28px;
     box-shadow: var(--sombra);
@@ -534,6 +581,16 @@ button:not(#abrir-menu):not(.cerrar-menu):not(.navegacion button):hover {
     background-color: var(--rosa-oscuro);
     transform: translateY(-2px);
     box-shadow: 0 5px 13px rgba(69, 72, 63, 0.12);
+}
+
+/* OPCIÓN ACTIVA DEL MENÚ */
+
+.navegacion button.menu-activo {
+    background-color: #F3F1E5;
+    color: #45483F;
+    font-weight: 700;
+    transform: none;
+    box-shadow: none;
 }
 
 button:focus-visible {
@@ -993,6 +1050,8 @@ button:active {
 #guardar-receta {
     background-color: var(--rosa);
     color: var(--texto);
+    margin-top: 25px;
+    margin-bottom: 20px;
 }
 
 #guardar-receta.guardada {
@@ -1358,8 +1417,10 @@ button:active {
 .etiquetas-receta {
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-start;
     gap: 8px;
     margin: 12px 0;
+    padding: 0 18px;
 }
 
 .etiquetas-receta span {

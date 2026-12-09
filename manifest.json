@@ -1,0 +1,11 @@
+
+{
+    "name": "What's Cooking?",
+    "short_name": "What's Cooking",
+    "description": "Descubre recetas deliciosas de diferentes partes del mundo.",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#F7F4EC",
+    "theme_color": "#71805D",
+    "lang": "es-MX"
+}

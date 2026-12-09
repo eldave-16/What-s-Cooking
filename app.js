@@ -86,6 +86,22 @@ function cambiarPantalla(nombre) {
         destino.classList.remove("oculto");
     }
 
+    if (nombre === "explorar") {
+        actualizarRecetas();
+    }
+
+    // Actualizar opción activa del menú
+
+    document.querySelectorAll(".navegacion button").forEach(function (opcion) {
+
+        opcion.classList.remove("menu-activo");
+
+        if (opcion.dataset.pantalla === nombre) {
+            opcion.classList.add("menu-activo");
+        }
+
+    });
+
     cerrarMenu();
 }
 
@@ -166,12 +182,12 @@ console.log("Navegación preparada.");
 // MOSTRAR TARJETAS DE RECETAS
 // ========================================
 
-function crearTarjeta(receta) {
+function crearTarjeta(receta, esRecetaDelDia = false) {
 
     const tarjeta = document.createElement("article");
     tarjeta.classList.add("tarjeta-receta");
 
-    if (receta.esRecetaDelDia) {
+    if (esRecetaDelDia) {
         tarjeta.classList.add("tarjeta-del-dia");
     }
 
@@ -294,7 +310,7 @@ function crearTarjeta(receta) {
 // MOSTRAR RECETAS EN UN CONTENEDOR
 // ========================================
 
-function mostrarListaRecetas(contenedor, lista) {
+function mostrarListaRecetas(contenedor, lista, esRecetaDelDia = false) {
 
     contenedor.innerHTML = "";
 
@@ -304,7 +320,7 @@ function mostrarListaRecetas(contenedor, lista) {
     }
 
     lista.forEach(function (receta) {
-        contenedor.appendChild(crearTarjeta(receta));
+        contenedor.appendChild(crearTarjeta(receta, esRecetaDelDia));
     });
 
 }
@@ -378,11 +394,9 @@ function mostrarRecetaDelDia() {
 
     const recetaDelDia = listaRecetas[indice];
 
-    recetaDelDia.esRecetaDelDia = true;
-
     // Mostrar la receta
 
-    mostrarListaRecetas(contenedor, [recetaDelDia]);
+    mostrarListaRecetas(contenedor, [recetaDelDia], true);
 
 }
 
@@ -832,6 +846,11 @@ buscador.addEventListener("keydown", function (evento) {
 document.getElementById("filtro-categoria").addEventListener("change", function () {
 
     categoriaSeleccionada = this.value;
+
+    textoBusqueda = "";
+    buscador.value = "";
+
+    sugerencias.classList.add("oculto");
 
     actualizarRecetas();
 

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
@@ -20,17 +19,67 @@
     <!-- ENCABEZADO -->
     <header class="encabezado">
 
-        <button
-            id="abrir-menu"
-            class="boton-menu"
-            aria-label="Abrir menú"
-            aria-expanded="false">
+        <button id="abrir-menu" class="boton-menu" aria-label="Abrir menú" aria-expanded="false">
             ☰
         </button>
 
         <div class="marca">
-            <h1>What's Cooking?</h1>
+
+            <div class="marca-logotipo">
+
+                <svg class="sombrero-logotipo" viewBox="0 0 100 85" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+
+                    <g fill="none" stroke="#B98262" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+
+                        <path d="M17 51
+                 C5 43 10 26 25 25
+                 C20 10 39 1 52 16
+                 C66 4 85 15 81 33
+                 C97 38 94 52 79 56" />
+
+                        <path d="M18 51
+                 Q48 57 82 52" />
+
+                        <path d="M22 56
+                 Q49 63 78 57
+                 L75 70
+                 Q48 76 25 68 Z" />
+
+                        <path d="M31 22 Q27 32 33 39" />
+                        <path d="M55 15 Q63 25 58 35" />
+                        <path d="M78 31 Q73 39 78 45" />
+
+                    </g>
+                </svg>
+
+                <svg class="texto-logotipo" viewBox="0 0 370 90" xmlns="http://www.w3.org/2000/svg" role="img"
+                    aria-label="What's Cooking?">
+
+                    <defs>
+                        <path id="curva-logotipo" d="M 12 62 Q 185 43 358 62" />
+                    </defs>
+
+                    <g class="lineas-logotipo" fill="none" stroke="#71805D" stroke-width="4.5" stroke-linecap="round">
+
+                        <path d="M360 23 L374 13" />
+                        <path d="M363 39 L378 34" />
+                        <path d="M363 55 L378 55" />
+
+                    </g>
+
+                    <text>
+                        <textPath href="#curva-logotipo" startOffset="50%" text-anchor="middle">
+                            What's Cooking?
+                        </textPath>
+                    </text>
+
+                </svg>
+
+            </div>
+
             <p>Ingredientes hoy, ¡recetas siempre!</p>
+
         </div>
 
     </header>
@@ -43,12 +92,29 @@
     <!-- MENÚ LATERAL -->
     <aside id="menu-lateral" class="menu-lateral">
 
-        <button
-            id="cerrar-menu"
-            class="cerrar-menu"
-            aria-label="Cerrar menú">
-            ×
+        <button id="cerrar-menu" class="cerrar-menu" aria-label="Cerrar menú">
+
         </button>
+
+        <div class="menu-identidad">
+
+            <svg class="sombrero-menu" viewBox="0 0 100 85" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+                <path d="M17 51
+                 C5 43 10 26 25 25
+                 C20 10 39 1 52 16
+                 C66 4 85 15 81 33
+                 C97 38 94 52 79 56
+                 Q48 63 18 51 Z" fill="white" />
+
+                <path d="M22 56
+                 Q49 63 78 57
+                 L75 70
+                 Q48 76 25 68 Z" fill="white" />
+
+            </svg>
+
+        </div>
 
         <nav class="navegacion">
 
@@ -104,9 +170,7 @@
 
                 <div class="bienvenida-mascota">
 
-                    <img
-                        src="./assets/mascota-huevito-whats-cooking.webp"
-                        alt="Emblema oficial de What's Cooking">
+                    <img src="./assets/mascota-huevito-whats-cooking.webp" alt="Emblema oficial de What's Cooking">
 
                 </div>
 
@@ -122,15 +186,9 @@
 
                 <div class="contenedor-buscador">
 
-                    <input
-                        type="text"
-                        id="buscador"
-                        placeholder="Busca una receta o ingrediente..."
-                        autocomplete="off">
+                    <input type="text" id="buscador" placeholder="Busca una receta o ingrediente..." autocomplete="off">
 
-                    <div
-                        id="sugerencias-busqueda"
-                        class="sugerencias">
+                    <div id="sugerencias-busqueda" class="sugerencias">
                     </div>
 
                 </div>
@@ -291,9 +349,7 @@
 
         <section id="pantalla-explorar" class="pantalla oculto">
 
-            <button
-                class="boton-regresar"
-                onclick="cambiarPantalla('inicio')">
+            <button class="boton-regresar" onclick="cambiarPantalla('inicio')">
                 ← Volver a Inicio
             </button>
 
@@ -307,7 +363,7 @@
 
             <select id="filtro-categoria">
 
-                <option value="Todas">Todas las categorías</option>
+                <option value="">Todas las categorías</option>
                 <option value="Desayunos">Desayunos</option>
                 <option value="Comidas">Comidas</option>
                 <option value="Cenas">Cenas</option>
@@ -414,9 +470,7 @@
 
         <section id="pantalla-guardadas" class="pantalla oculto">
 
-            <button
-                class="boton-regresar"
-                onclick="cambiarPantalla('inicio')">
+            <button class="boton-regresar" onclick="cambiarPantalla('inicio')">
                 ← Volver a Inicio
             </button>
 
@@ -440,9 +494,7 @@
 
         <section id="pantalla-recientes" class="pantalla oculto">
 
-            <button
-                class="boton-regresar"
-                onclick="cambiarPantalla('inicio')">
+            <button class="boton-regresar" onclick="cambiarPantalla('inicio')">
                 ← Volver a Inicio
             </button>
 
