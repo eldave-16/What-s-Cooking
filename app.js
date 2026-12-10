@@ -74,7 +74,8 @@ console.log("Primer bloque de app.js cargado correctamente.");
 // NAVEGACIÓN ENTRE PANTALLAS
 // ========================================
 
-function cambiarPantalla(nombre) {
+function cambiarPantalla(nombre)
+{
 
     pantallas.forEach(function (pantalla) {
         pantalla.classList.add("oculto");
@@ -95,7 +96,7 @@ function cambiarPantalla(nombre) {
     mascotaRecetas.classList.toggle
     (
         "oculto",
-        !["inicio", "explorar", "recientes", "guardadas"].includes(nombre)
+        !["explorar", "recientes", "guardadas"].includes(nombre)
     );
  }
 
