@@ -483,6 +483,11 @@ function verReceta(id) {
 
     // Información principal
 
+    const imagenReceta = document.getElementById("imagen-receta");
+
+    imagenReceta.src = receta.imagen;
+    imagenReceta.alt = "Fotografía de " + receta.nombre;
+
     document.getElementById("nombre-receta").textContent = receta.nombre;
 
     document.getElementById("descripcion-receta").textContent =
@@ -793,7 +798,30 @@ function mostrarSugerencias() {
 
         boton.type = "button";
         boton.classList.add("sugerencia-item");
-        boton.textContent = receta.nombre + " · " + receta.categoria;
+
+        // Información de la receta
+        const informacion = document.createElement("span");
+        informacion.classList.add("sugerencia-informacion");
+
+        const nombre = document.createElement("span");
+        nombre.classList.add("sugerencia-nombre");
+        nombre.textContent = receta.nombre;
+
+        const categoria = document.createElement("span");
+        categoria.classList.add("sugerencia-categoria");
+        categoria.textContent = receta.categoria;
+
+        informacion.appendChild(nombre);
+        informacion.appendChild(categoria);
+
+        // Imagen pequeña
+        const imagen = document.createElement("img");
+        imagen.classList.add("sugerencia-imagen");
+        imagen.src = receta.imagen;
+        imagen.alt = receta.nombre;
+
+        boton.appendChild(informacion);
+        boton.appendChild(imagen);
 
         boton.addEventListener("click", function () {
 

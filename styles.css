@@ -388,26 +388,48 @@ main {
     color: #A0A397;
 }
 
-/* SUGERENCIAS */
-
-.sugerencias {
+.contenedor-buscador {
     position: relative;
     width: 100%;
     max-width: 850px;
     margin: 0 auto;
+}
+
+/* SUGERENCIAS */
+
+.sugerencias {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
     background-color: var(--blanco);
-    border-radius: 15px;
-    box-shadow: var(--sombra-fuerte);
+    border: 1px solid #E8E6DE;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
     overflow: hidden;
-    z-index: 20;
+    z-index: 100;
 }
 
 .sugerencia-item {
-    padding: 13px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 12px 18px;
     text-align: left;
     cursor: pointer;
-    border-bottom: 1px solid var(--borde);
+
+    border: none;
+    border-bottom: 1px solid #ECECE5;
+    border-radius: 0;
+
+    background: transparent;
     color: var(--texto);
+    box-shadow: none;
+
     transition: background-color 0.2s;
 }
 
@@ -415,8 +437,36 @@ main {
     border-bottom: none;
 }
 
-.sugerencia-item:hover {
-    background-color: var(--verde-claro);
+.sugerencia-item:hover,
+.sugerencia-item:focus {
+    background-color: #F0F2E9;
+    color: var(--texto);
+    outline: none;
+    box-shadow: none;
+}
+
+.sugerencia-informacion {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.sugerencia-nombre {
+    font-weight: 600;
+}
+
+.sugerencia-categoria {
+    font-size: 12px;
+    color: #85877D;
+}
+
+.sugerencia-imagen {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 7px;
 }
 
 @media (max-width: 600px) {
@@ -1705,4 +1755,31 @@ button:active {
     right: 35px;
     transform: translateY(-50%);
     z-index: 5;
+}
+
+
+.sugerencia-item {
+    background-color: #FFFFFF !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #45483F !important;
+}
+
+.sugerencia-item:hover,
+.sugerencia-item:focus {
+    background-color: #E8EDDF !important;
+}
+
+/* ========================================
+   IMAGEN SUPERIOR DE DETALLES DE RECETA
+======================================== */
+
+.imagen-detalle-receta {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 22px;
+    margin: 0 auto 25px;
+    box-shadow: var(--sombra);
 }
