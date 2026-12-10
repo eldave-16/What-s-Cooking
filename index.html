@@ -68,10 +68,13 @@
 
                     </g>
 
-                    <text>
-                        <textPath href="#curva-logotipo" startOffset="50%" text-anchor="middle">
+                   <text class="texto-logotipo" fill="#71805D" font-family="Arial, sans-serif" font-size="40"
+                        font-weight="bold">
+
+                        <textPath href="#curva-logotipo" startOffset="0%">
                             What's Cooking?
-                        </textPath>
+                    </textPath>
+
                     </text>
 
                 </svg>
@@ -81,6 +84,12 @@
             <p>Ingredientes hoy, ¡recetas siempre!</p>
 
         </div>
+
+        <img
+          src="./assets/huevito-recetas.gif"
+          class="mascota-recetas oculto"
+          alt="Huevito buscando recetas"
+        >
 
     </header>
 
@@ -170,7 +179,7 @@
 
                 <div class="bienvenida-mascota">
 
-                    <img src="./assets/mascota-huevito-whats-cooking.webp" alt="Emblema oficial de What's Cooking">
+                    <img src="./assets/huevito en en booul.png" alt="Huevito chef en un bowl" class="mascota-bienvenida">
 
                 </div>
 
@@ -184,14 +193,24 @@
 
                 <p>Encuentra tu próxima receta favorita.</p>
 
-                <div class="contenedor-buscador">
+               <div class="contenedor-buscador">
 
-                    <input type="text" id="buscador" placeholder="Busca una receta o ingrediente..." autocomplete="off">
+    <img
+    src="./assets/chef-huevo-animado-rebotando.gif"
+    class="mascota-buscador"
+    alt="Huevito chef animado"
+    >
 
-                    <div id="sugerencias-busqueda" class="sugerencias">
-                    </div>
+    <input
+        type="text"
+        id="buscador"
+        placeholder="Busca una receta o ingrediente..."
+        autocomplete="off"
+    >
 
-                </div>
+    <div id="sugerencias-busqueda" class="sugerencias"></div>
+
+</div>
 
             </section>
 
