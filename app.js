@@ -86,7 +86,21 @@ function cambiarPantalla(nombre) {
         destino.classList.remove("oculto");
     }
 
-    if (nombre === "explorar") {
+   // Mostrar el huevito en las pantallas principales
+
+ const mascotaRecetas = document.querySelector(".mascota-recetas");
+
+ if (mascotaRecetas) 
+ {
+    mascotaRecetas.classList.toggle
+    (
+        "oculto",
+        !["inicio", "explorar", "recientes", "guardadas"].includes(nombre)
+    );
+ }
+
+    if (nombre === "explorar") 
+    {
         actualizarRecetas();
     }
 

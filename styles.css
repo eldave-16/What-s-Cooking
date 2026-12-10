@@ -548,12 +548,6 @@ main {
     margin-bottom: 25px;
 }
 
-.bienvenida-texto button {
-    display: block;
-    margin-top: 10px;
-    margin-bottom: 0;
-}
-
 .bienvenida-mascota {
     flex: 0 0 300px;
 
@@ -568,13 +562,13 @@ main {
     max-width: 100%;
 
     object-fit: contain;
-    border-radius: 50%;
 
-    background-color: var(--crema);
-
-    box-shadow: 0 8px 22px rgba(55, 65, 47, 0.12);
-
-    padding: 8px;
+    /* Fondo transparente */
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
 }
 
 /* BIENVENIDA EN MÓVILES */
@@ -1922,6 +1916,53 @@ button:active {
         gap: 18px;
     }
 }
+
+/* HUEVITO ANIMADO */
+
+.contenedor-buscador {
+    position: relative;
+    padding-top: 70px;
+}
+
+.mascota-buscador {
+    position: absolute;
+    display: block;
+    width: 135px;
+    height: auto;
+    top: -15px;
+    right: 20px;
+    left: auto;
+    transform: none;
+    z-index: 2;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .contenedor-buscador {
+        padding-top: 60px;
+    }
+
+    .mascota-buscador {
+        width: 115px;
+        top: -30px;
+    }
+}
+
+/* HUEVITO EN EL ENCABEZADO */
+.encabezado {
+    position: relative;
+}
+
+.mascota-recetas {
+    position: absolute;
+    width: 145px;
+    height: auto;
+    top: 50%;
+    right: 35px;
+    transform: translateY(-50%);
+    z-index: 5;
+}
+
 
 .sugerencia-item {
     background-color: #FFFFFF !important;
