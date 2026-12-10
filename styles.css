@@ -42,6 +42,7 @@ body {
     color: var(--texto);
     line-height: 1.6;
     min-height: 100vh;
+    position: relative;
 }
 
 button,
@@ -93,6 +94,12 @@ img {
     justify-content: flex-start;
     gap: 0;
     height: 78px;
+}
+
+/* LOGOTIPO EXCLUSIVO PARA CELULAR */
+
+.texto-logotipo-movil {
+    display: none;
 }
 
 .sombrero-logotipo {
@@ -271,12 +278,12 @@ main {
     width: 100%;
     max-width: 1450px;
     margin: 0 auto;
-    padding: 30px 45px 60px;
+    padding: 30px 45px 15px;
 }
 
 .pantalla {
     width: 100%;
-    min-height: 70vh;
+    min-height: auto;
     animation: aparecer 0.35s ease;
 }
 
@@ -539,6 +546,12 @@ main {
     font-size: 16px;
     line-height: 1.8;
     margin-bottom: 25px;
+}
+
+.bienvenida-texto button {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 0;
 }
 
 .bienvenida-mascota {
@@ -939,27 +952,30 @@ button:active {
 
     .tarjeta-receta:not(.tarjeta-del-dia) {
         display: grid;
-        grid-template-columns: 42% minmax(0, 1fr);
-        align-items: center;
-        min-height: 125px;
-        max-height: 145px;
+        grid-template-columns: 38% minmax(0, 1fr);
+        align-items: stretch;
+        min-height: 155px;
+        max-height: none;
         border-radius: 15px;
     }
 
     .tarjeta-receta:not(.tarjeta-del-dia)>img {
         width: 100%;
-        height: 145px;
+        height: 100%;
+        min-height: 155px;
+        align-self: stretch;
         object-fit: cover;
     }
 
     .contenido-tarjeta {
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: space-between;
         align-items: flex-start;
         min-width: 0;
-        padding: 9px 11px;
-        gap: 4px;
+        height: 100%;
+        padding: 12px;
+        gap: 5px;
     }
 
     .contenido-tarjeta h3 {
@@ -969,8 +985,21 @@ button:active {
         margin: 0;
     }
 
+    /* Ocultar párrafos que no necesitamos */
     .contenido-tarjeta p {
         display: none;
+    }
+
+    /* Mostrar categoría, origen y tiempo */
+    .contenido-tarjeta .dato-categoria,
+    .contenido-tarjeta .dato-origen,
+    .contenido-tarjeta .dato-tiempo {
+        display: block;
+        padding: 0;
+        margin: 2px 0;
+        font-size: 11px;
+        line-height: 1.3;
+        color: var(--texto-suave);
     }
 
     .contenido-tarjeta .etiquetas-receta,
@@ -1210,32 +1239,86 @@ button:active {
 
 .contenido-acerca {
     width: 100%;
-    max-width: 800px;
-    margin: 25px auto 50px;
-    padding: 38px;
+    max-width: 950px;
+    margin: 30px auto 50px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* Tarjetas */
+.contenido-acerca > div {
+    padding: 28px 32px;
     background-color: var(--blanco);
     border: 1px solid var(--borde);
     border-radius: 22px;
     box-shadow: var(--sombra);
 }
 
+/* Títulos */
 .contenido-acerca h3 {
     color: var(--verde-profundo);
     font-size: 21px;
     margin-bottom: 12px;
 }
 
-.contenido-acerca p {
+/* Textos */
+.contenido-acerca p,
+.contenido-acerca li {
     color: var(--texto);
     font-size: 15px;
     line-height: 1.9;
-    margin-bottom: 25px;
 }
 
+/* Listas */
+.contenido-acerca ul {
+    padding-left: 24px;
+}
+
+/* Presentación */
+.acerca-presentacion {
+    background-color: #DCE6D2 !important;
+}
+
+/* Detalles decorativos */
+.acerca-mision {
+    border-left: 5px solid #A3B18A !important;
+}
+
+.acerca-ofrecemos {
+    border-left: 5px solid #E8B8C0 !important;
+}
+
+/* Firma */
+.acerca-firma {
+    margin-top: 18px;
+    color: var(--verde-profundo) !important;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Adaptación móvil */
 @media (max-width: 600px) {
+
     .contenido-acerca {
-        margin: 15px auto 35px;
-        padding: 24px 20px;
+        margin: 20px auto 35px;
+        padding: 0 14px;
+        gap: 16px;
+    }
+
+    .contenido-acerca > div {
+        padding: 22px 20px;
+        border-radius: 18px;
+    }
+
+    .contenido-acerca h3 {
+        font-size: 18px;
+    }
+
+    .contenido-acerca p,
+    .contenido-acerca li {
+        font-size: 14px;
     }
 }
 
@@ -1273,7 +1356,7 @@ button:active {
     color: var(--crema);
     text-align: center;
     padding: 38px 20px;
-    margin-top: 65px;
+    margin-top: 30px;
     border-radius: 24px 24px 0 0;
 }
 
@@ -1299,7 +1382,7 @@ button:active {
 @media (max-width: 600px) {
     .pie-pagina {
         padding: 30px 18px;
-        margin-top: 45px;
+        margin-top: 20px;
         border-radius: 18px 18px 0 0;
     }
 
@@ -1333,6 +1416,12 @@ button:active {
 /* ========================================
    ADAPTACIÓN A CELULARES
 ======================================== */
+
+/* BOTÓN EXPLORAR: OCULTO EN ESCRITORIO */
+
+.boton-explorar-movil {
+    display: none;
+}
 
 @media (max-width: 650px) {
 
@@ -1403,6 +1492,130 @@ button:active {
         padding: 30px 18px;
     }
 
+
+
+    /* ENCABEZADO Y LOGOTIPO PARA CELULARES */
+
+    .encabezado {
+        position: static;
+    }
+
+    .marca {
+        margin: 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    .marca-logotipo {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+    }
+
+    .sombrero-logotipo {
+        width: 75px;
+        height: 65px;
+        margin: 0 0 -5px -12px;
+        transform: rotate(-10deg);
+    }
+
+    .texto-logotipo-escritorio {
+        display: none;
+    }
+
+    .texto-logotipo-movil {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .palabras-logotipo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: #252525;
+        font-family: "Comic Sans MS", cursive;
+        font-size: 33px;
+        font-weight: bold;
+        line-height: 0.95;
+    }
+
+    .lineas-logotipo-movil {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        transform: rotate(-5deg);
+    }
+
+    .lineas-logotipo-movil i {
+        display: block;
+        width: 19px;
+        height: 3px;
+        border-radius: 5px;
+        background: #252525;
+    }
+
+    .lineas-logotipo-movil i:first-child {
+        transform: rotate(-25deg);
+    }
+
+    .lineas-logotipo-movil i:last-child {
+        transform: rotate(15deg);
+    }
+
+    .marca p {
+        width: 100%;
+        margin: 8px 0 0;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    /* MENÚ FIJO AL DESPLAZARSE */
+
+    #abrir-menu {
+        position: fixed;
+        top: 18px;
+        left: 10px;
+        transform: none;
+        z-index: 1000;
+    }
+
+    #abrir-menu:hover {
+        transform: scale(1.08);
+    }
+
+    /* BOTÓN EXPLORAR EN CELULARES */
+
+    .boton-explorar-movil {
+        display: block;
+        width: 100%;
+        max-width: 320px;
+        margin: 18px auto 30px;
+        padding: 14px 22px;
+        border: none;
+        border-radius: 15px;
+        background-color: var(--verde);
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: var(--sombra);
+    }
+
+    /* BIENVENIDA OCULTA EN CELULARES */
+
+    .bienvenida {
+        display: none;
+    }
+
+    /* BOTÓN VISIBLE DEBAJO DEL BUSCADOR */
+
+    .boton-explorar-movil {
+        display: block;
+    }
 }
 
 
@@ -1734,4 +1947,322 @@ button:active {
     border-radius: 22px;
     margin: 0 auto 25px;
     box-shadow: var(--sombra);
+}
+
+/* BOTÓN EXPLORAR EN COMPUTADORA */
+
+@media (min-width: 651px) {
+    .boton-explorar-movil {
+        display: block;
+        width: 100%;
+        max-width: 320px;
+        margin: 18px auto 30px;
+    }
+}
+
+
+/* ========================================
+   DECORACIÓN AMBIENTAL DEL FONDO
+======================================== */
+
+
+.decoracion-fondo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.decoracion-cuadros,
+.decoracion-planta {
+    position: absolute;
+    pointer-events: none;
+}
+
+/* Mantener el contenido por encima de la decoración */
+
+.encabezado,
+main,
+.pie-pagina {
+    position: relative;
+    z-index: 1;
+}
+
+/* ========================================
+   MANTELES DECORATIVOS
+======================================== */
+
+.cuadros-uno {
+    top: 180px;
+    right: -35px;
+    width: 150px;
+    height: 115px;
+
+    opacity: 0.28;
+    transform: rotate(-12deg);
+
+    background-color: #DCE6D2;
+
+
+    background-image:
+        linear-gradient(90deg,
+            transparent 50%,
+            #AFC4A0 50%),
+        linear-gradient(0deg,
+            transparent 50%,
+            #AFC4A0 50%),
+        linear-gradient(90deg,
+            #F5F0E6 50%,
+            transparent 50%);
+
+    background-size:
+        48px 48px,
+        48px 48px,
+        96px 96px;
+
+
+    background-blend-mode: multiply;
+
+    /* Bordes ligeramente ondulados */
+    clip-path: polygon(2% 5%, 18% 2%, 36% 4%, 55% 1%,
+            74% 4%, 100% 2%, 97% 25%, 100% 48%,
+            97% 72%, 99% 96%, 76% 94%, 55% 98%,
+            34% 95%, 15% 98%, 1% 94%, 4% 70%,
+            0 48%, 3% 25%);
+}
+
+.cuadros-dos {
+    position: absolute;
+    top: 150px;
+    left: 40px;
+    width: 150px;
+    height: 150px;
+
+    opacity: 0.28;
+    transform: rotate(-12deg);
+
+    /* Rosa pastel */
+    background-color: #F5D6D5;
+
+    background-image:
+        linear-gradient(90deg, transparent 50%, #E8B8C0 50%),
+        linear-gradient(0deg, transparent 50%, #E8B8C0 50%),
+        linear-gradient(90deg, #F5F0E6 50%, transparent 50%);
+
+    background-size:
+        48px 48px,
+        48px 48px,
+        96px 96px;
+
+    background-blend-mode: multiply;
+
+    /* Bordes ligeramente ondulados */
+    clip-path: polygon(2% 5%, 18% 2%, 36% 4%, 55% 1%,
+            74% 4%, 100% 2%, 97% 25%, 100% 48%,
+            97% 72%, 99% 96%, 76% 94%, 55% 98%,
+            34% 95%, 15% 98%, 1% 94%, 4% 70%,
+            0 48%, 3% 25%);
+}
+
+/* ========================================
+   MANTELES ADICIONALES
+======================================== */
+
+/* Segundo mantel verde */
+.decoracion-fondo::before {
+    content: "";
+    position: absolute;
+    top: 950px;
+    right: 8%;
+    width: 120px;
+    height: 110px;
+    opacity: 0.28;
+    transform: rotate(14deg);
+    background-color: #DCE6D2;
+    background-image:
+        linear-gradient(90deg, transparent 50%, #AFC4A0 50%),
+        linear-gradient(0deg, transparent 50%, #AFC4A0 50%);
+    background-size: 48px 48px;
+    background-blend-mode: multiply;
+    clip-path: polygon(2% 5%, 18% 2%, 36% 4%, 55% 1%,
+            74% 4%, 100% 2%, 97% 25%, 100% 48%,
+            97% 72%, 99% 96%, 76% 94%, 55% 98%,
+            34% 95%, 15% 98%, 1% 94%, 4% 70%,
+            0 48%, 3% 25%);
+}
+
+/* Segundo mantel rosa */
+.decoracion-fondo::after {
+    content: "";
+    position: absolute;
+    top: 1750px;
+    left: 8%;
+    width: 125px;
+    height: 115px;
+    opacity: 0.28;
+    transform: rotate(-15deg);
+    background-color: #F5D6D5;
+    background-image:
+        linear-gradient(90deg, transparent 50%, #E8B8C0 50%),
+        linear-gradient(0deg, transparent 50%, #E8B8C0 50%);
+    background-size: 48px 48px;
+    background-blend-mode: multiply;
+    clip-path: polygon(2% 5%, 18% 2%, 36% 4%, 55% 1%,
+            74% 4%, 100% 2%, 97% 25%, 100% 48%,
+            97% 72%, 99% 96%, 76% 94%, 55% 98%,
+            34% 95%, 15% 98%, 1% 94%, 4% 70%,
+            0 48%, 3% 25%);
+}
+
+/* ========================================
+   DETALLES BOTÁNICOS
+======================================== */
+
+.decoracion-planta {
+    width: 95px;
+    height: 95px;
+    opacity: 0.45;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+/* Planta superior */
+
+.planta-uno {
+    top: 430px;
+    left: 25px;
+
+    background-image: url("https://www.svgrepo.com/download/521654/leaf.svg");
+}
+
+/* Planta inferior */
+
+.planta-dos {
+    top: 1450px;
+    right: 20px;
+
+    transform: rotate(35deg);
+
+    background-image: url("https://www.svgrepo.com/download/521654/leaf.svg");
+}
+
+
+/* Ocultar manteles cuando el menú está abierto */
+
+body:has(#menu-lateral.abierto) .decoracion-cuadros {
+    opacity: 0 !important;
+    transition: opacity 0.3s ease;
+}
+
+/* Recuperar manteles al cerrar el menú */
+
+.decoracion-cuadros {
+    transition: opacity 0.3s ease;
+}
+
+/* ========================================
+   NUEVOS MANTELES DECORATIVOS
+======================================== */
+
+.cuadros-tres,
+.cuadros-cuatro,
+.cuadros-cinco,
+.cuadros-seis,
+.cuadros-siete,
+.cuadros-ocho {
+    opacity: 0.28;
+    background-size: 48px 48px;
+    background-blend-mode: multiply;
+
+    clip-path: polygon(
+        2% 5%, 18% 2%, 36% 4%, 55% 1%,
+        74% 4%, 100% 2%, 97% 25%, 100% 48%,
+        97% 72%, 99% 96%, 76% 94%, 55% 98%,
+        34% 95%, 15% 98%, 1% 94%, 4% 70%,
+        0 48%, 3% 25%
+    );
+}
+
+/* Mantel rosa */
+.cuadros-tres {
+    top: 650px;
+    left: 8%;
+    width: 125px;
+    height: 115px;
+    transform: rotate(13deg);
+    background-color: #F5D6D5;
+    background-image:
+        linear-gradient(90deg, transparent 50%, #E8B8C0 50%),
+        linear-gradient(0deg, transparent 50%, #E8B8C0 50%);
+}
+
+/* Mantel verde */
+.cuadros-cuatro {
+    top: 1200px;
+    right: 7%;
+    width: 140px;
+    height: 120px;
+    transform: rotate(-16deg);
+    background-color: #DCE6D2;
+    background-image:
+        linear-gradient(90deg, transparent 50%, #AFC4A0 50%),
+        linear-gradient(0deg, transparent 50%, #AFC4A0 50%);
+}
+
+/* Mantel rosa */
+.cuadros-cinco {
+    top: 1450px;
+    left: 10%;
+    width: 110px;
+    height: 120px;
+    transform: rotate(-10deg);
+    background-color: #F5D6D5;
+    background-image:
+        linear-gradient(90deg, transparent 50%, #E8B8C0 50%),
+        linear-gradient(0deg, transparent 50%, #E8B8C0 50%);
+}
+
+/* Mantel verde */
+.cuadros-seis {
+    top: 2100px;
+    right: 12%;
+    width: 125px;
+    height: 110px;
+    transform: rotate(12deg);
+    background-color: #DCE6D2;
+    background-image:
+        linear-gradient(90deg, transparent 50%, #AFC4A0 50%),
+        linear-gradient(0deg, transparent 50%, #AFC4A0 50%);
+}
+
+/* Mantel rosa */
+.cuadros-siete {
+    top: 2450px;
+    left: 6%;
+    width: 135px;
+    height: 115px;
+    transform: rotate(17deg);
+    background-color: #F5D6D5;
+    background-image:
+        linear-gradient(90deg, transparent 50%, #E8B8C0 50%),
+        linear-gradient(0deg, transparent 50%, #E8B8C0 50%);
+}
+
+/* Mantel verde */
+.cuadros-ocho {
+    top: 2800px;
+    right: 8%;
+    width: 115px;
+    height: 125px;
+    transform: rotate(-13deg);
+    background-color: #DCE6D2;
+    background-image:
+        linear-gradient(90deg, transparent 50%, #AFC4A0 50%),
+        linear-gradient(0deg, transparent 50%, #AFC4A0 50%);
 }

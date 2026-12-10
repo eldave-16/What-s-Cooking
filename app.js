@@ -211,11 +211,13 @@ function crearTarjeta(receta, esRecetaDelDia = false) {
 
     const categoria = document.createElement("p");
     categoria.textContent = "Categoría: " + receta.categoria;
+    categoria.classList.add("dato-categoria");
 
     // Origen
 
     const origen = document.createElement("p");
     origen.textContent = "Origen: " + receta.origen;
+    origen.classList.add("dato-origen");
 
     // Etiquetas
 
@@ -247,6 +249,7 @@ function crearTarjeta(receta, esRecetaDelDia = false) {
 
     const tiempo = document.createElement("p");
     tiempo.textContent = "Tiempo: " + receta.tiempo + " minutos";
+    tiempo.classList.add("dato-tiempo");
 
     // Calorías
 
@@ -885,10 +888,10 @@ document.getElementById("filtro-categoria").addEventListener("change", function 
 });
 
 // ========================================
-// BOTÓN EXPLORAR
+// BOTONES EXPLORAR
 // ========================================
 
-document.getElementById("explorar").addEventListener("click", function () {
+function explorarRecetas() {
 
     textoBusqueda = "";
     categoriaSeleccionada = "";
@@ -900,7 +903,14 @@ document.getElementById("explorar").addEventListener("click", function () {
     cambiarPantalla("explorar");
     actualizarRecetas();
 
-});
+}
+
+// Botón de computadora
+document.getElementById("explorar").addEventListener("click", explorarRecetas);
+
+// Botón de celular
+document.getElementById("explorar-movil").addEventListener("click", explorarRecetas);
+
 
 // ========================================
 // CATEGORÍAS DE INICIO

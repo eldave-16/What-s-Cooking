@@ -16,6 +16,20 @@
 
 <body>
 
+    <!-- DECORACIÓN DE FONDO -->
+    <div class="decoracion-fondo" aria-hidden="true">
+        <div class="decoracion-cuadros cuadros-uno"></div>
+        <div class="decoracion-cuadros cuadros-dos"></div>
+        <div class="decoracion-planta planta-uno"></div>
+        <div class="decoracion-planta planta-dos"></div>
+        <div class="decoracion-cuadros cuadros-tres"></div>
+        <div class="decoracion-cuadros cuadros-cuatro"></div>
+        <div class="decoracion-cuadros cuadros-cinco"></div>
+        <div class="decoracion-cuadros cuadros-seis"></div>
+        <div class="decoracion-cuadros cuadros-siete"></div>
+        <div class="decoracion-cuadros cuadros-ocho"></div>
+    </div>
+
     <!-- ENCABEZADO -->
     <header class="encabezado">
 
@@ -25,47 +39,35 @@
 
         <div class="marca">
 
+
             <div class="marca-logotipo">
 
+                <!-- SOMBRERITO ORIGINAL -->
                 <svg class="sombrero-logotipo" viewBox="0 0 100 85" xmlns="http://www.w3.org/2000/svg"
                     aria-hidden="true">
 
                     <g fill="none" stroke="#B98262" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-
-                        <path d="M17 51
-                 C5 43 10 26 25 25
-                 C20 10 39 1 52 16
-                 C66 4 85 15 81 33
-                 C97 38 94 52 79 56" />
-
-                        <path d="M18 51
-                 Q48 57 82 52" />
-
-                        <path d="M22 56
-                 Q49 63 78 57
-                 L75 70
-                 Q48 76 25 68 Z" />
-
+                        <path d="M17 51 C5 43 10 26 25 25 C20 10 39 1 52 16 C66 4 85 15 81 33 C97 38 94 52 79 56" />
+                        <path d="M18 51 Q48 57 82 52" />
+                        <path d="M22 56 Q49 63 78 57 L75 70 Q48 76 25 68 Z" />
                         <path d="M31 22 Q27 32 33 39" />
                         <path d="M55 15 Q63 25 58 35" />
                         <path d="M78 31 Q73 39 78 45" />
-
                     </g>
                 </svg>
 
-                <svg class="texto-logotipo" viewBox="0 0 370 90" xmlns="http://www.w3.org/2000/svg" role="img"
-                    aria-label="What's Cooking?">
+                <!-- LOGOTIPO DE ESCRITORIO -->
+                <svg class="texto-logotipo texto-logotipo-escritorio" viewBox="0 0 370 90"
+                    xmlns="http://www.w3.org/2000/svg" role="img" aria-label="What's Cooking?">
 
                     <defs>
                         <path id="curva-logotipo" d="M 12 62 Q 185 43 358 62" />
                     </defs>
 
                     <g class="lineas-logotipo" fill="none" stroke="#71805D" stroke-width="4.5" stroke-linecap="round">
-
                         <path d="M360 23 L374 13" />
                         <path d="M363 39 L378 34" />
                         <path d="M363 55 L378 55" />
-
                     </g>
 
                     <text>
@@ -73,10 +75,24 @@
                             What's Cooking?
                         </textPath>
                     </text>
-
                 </svg>
 
+                <!-- LOGOTIPO EXCLUSIVO PARA CELULAR -->
+                <div class="texto-logotipo-movil">
+                    <div class="palabras-logotipo">
+                        <span>What's</span>
+                        <span>Cooking?</span>
+                    </div>
+
+                    <span class="lineas-logotipo-movil" aria-hidden="true">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                    </span>
+                </div>
+
             </div>
+
 
             <p>Ingredientes hoy, ¡recetas siempre!</p>
 
@@ -144,6 +160,8 @@
         <section id="pantalla-inicio" class="pantalla">
 
 
+
+
             <!-- BIENVENIDA -->
             <section class="bienvenida">
 
@@ -153,9 +171,7 @@
                         BIENVENIDO A TU ESPACIO CULINARIO
                     </p>
 
-                    <h2>
-                        Descubre el placer de cocinar
-                    </h2>
+                    <h2>Descubre el placer de cocinar</h2>
 
                     <p>
                         Explora nuevos sabores, conoce culturas
@@ -169,12 +185,13 @@
                 </div>
 
                 <div class="bienvenida-mascota">
-
                     <img src="./assets/mascota-huevito-whats-cooking.webp" alt="Emblema oficial de What's Cooking">
-
                 </div>
 
             </section>
+
+
+
 
 
             <!-- BUSCADOR -->
@@ -195,6 +212,10 @@
 
             </section>
 
+            <!-- BOTÓN EXPLORAR MÓVIL -->
+            <button id="explorar-movil" class="boton-explorar-movil">
+                Explorar recetas
+            </button>
 
             <!-- CATEGORÍAS -->
             <section class="categorias">
@@ -513,7 +534,6 @@
         </section>
 
 
-
         <!-- ================================= -->
         <!-- ACERCA DE -->
         <!-- ================================= -->
@@ -521,21 +541,74 @@
         <section id="pantalla-acerca" class="pantalla oculto">
 
             <div class="encabezado-pantalla">
-
                 <h2>Acerca de What's Cooking</h2>
-
             </div>
 
             <div class="contenido-acerca">
 
-                <p>
-                    What's Cooking es un espacio para descubrir recetas,
-                    explorar sabores y conocer la gastronomía de diferentes culturas.
-                </p>
+                <!-- Presentación -->
+                <div class="acerca-presentacion">
+
+                    <h3>¡Bienvenido a nuestra cocina!</h3>
+
+                    <p>
+                        What's Cooking es una aplicación creada para descubrir
+                        el maravilloso mundo de la gastronomía. Aquí podrás
+                        explorar recetas, conocer nuevos sabores y acercarte
+                        a las tradiciones culinarias de diferentes culturas.
+                    </p>
+
+                </div>
+
+                <!-- Nuestra misión -->
+                <div class="acerca-mision">
+
+                    <h3>Nuestra misión</h3>
+
+                    <p>
+                        Queremos hacer que descubrir y preparar recetas sea
+                        una experiencia sencilla, interesante y divertida,
+                        acercando la diversidad gastronómica a todos.
+                    </p>
+
+                </div>
+
+                <!-- Qué ofrecemos -->
+                <div class="acerca-ofrecemos">
+
+                    <h3>¿Qué encontrarás aquí?</h3>
+
+                    <ul>
+                        <li>Recetas de diferentes partes del mundo.</li>
+                        <li>Ingredientes y preparaciones explicados.</li>
+                        <li>Historias y curiosidades gastronómicas.</li>
+                        <li>Información útil para explorar nuevos platillos.</li>
+                    </ul>
+
+                </div>
+
+                <!-- Creadores -->
+                <div class="acerca-creadores">
+
+                    <h3>Detrás de What's Cooking</h3>
+
+                    <p>
+                        Este proyecto nació de la idea de crear un espacio
+                        donde la tecnología y la gastronomía se encuentren.
+                        Fue desarrollado con dedicación, creatividad y
+                        muchas ganas de aprender.
+                    </p>
+
+                    <p class="acerca-firma">
+                        Hecho con dedicación para los amantes de la cocina.
+                    </p>
+
+                </div>
 
             </div>
 
         </section>
+        
 
 
     </main>
